@@ -1,0 +1,27 @@
+.spec/handoffs/2026-11-28-spec-005-docker-ci.md
+  s_648a10005cfa7d::t_93ffff37de8cc6 39-40
+  s_648a10005cfa7d::t_14376a5510d83d 51-52
+  s_648a10005cfa7d::t_be2d67edf7c2b8 70-71
+  s_648a10005cfa7d::t_b73270ab3d0ac8 65
+  s_648a10005cfa7d::t_276353d1509bb7 31
+.spec/README.md
+  s_648a10005cfa7d::t_ae571b83b3a11d 7
+.spec/backlog/backlog.md
+  s_648a10005cfa7d::t_576d8509e17db9 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ffac4f28665e9a8b5541375d2c1134a145965f2b",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
