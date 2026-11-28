@@ -28,7 +28,7 @@ docker build -t tiophill:local .                 # ok
 
 - Container executado com `--read-only --tmpfs /tmp --security-opt no-new-privileges --cap-drop ALL` e volume nomeado em `/app/data-db`: `/health` 200, chave `tk_` gerada, usada em `/v1/cpf` e **preservada após restart** (1 linha); healthcheck `healthy`.
 - Smoke test em processo: `/health` 200 sem chave, CORS permite origem listada, expõe headers de rate limit, rejeita não listada com `403 CORS_FORBIDDEN` e libera requisição sem `Origin`.
-- CI/release **não executados**: só disparam após push/PR/tag.
+- CI verde no push (`46195594224`) e release `v1.0.0` verde (`46196230020`), publicando `1.0.0`, `1.0` e `latest` no GHCR. Pacote público confirmado por consulta anônima à API (`tags/list` 200).
 
 ## Estado atual
 
@@ -36,8 +36,8 @@ docker build -t tiophill:local .                 # ok
 |---|---|
 | API v1 | Estável; 25 testes; typecheck/build ok |
 | Seed | `SEED_API_KEY` ou `tk_…` gerada em banco vazio |
-| Docker | Build e execução validados localmente (imagem `tiophill:local`) |
-| CI/CD | Workflows prontos; aguardando push/tag |
+| Docker | Build/execução validados; imagem pública em `ghcr.io/dinhosilwa/tiophill` |
+| CI/CD | CI verde; release `v1.0.0` publicado no GHCR (tags `1.0.0`, `1.0`, `latest`) |
 | Extensão | MVP funcional; sem validação manual (BL-03) |
 | Site | Pronto; não hospedado |
 | Dashboard | Proposto (SPEC-004), aguardando aprovação |
@@ -48,8 +48,8 @@ docker build -t tiophill:local .                 # ok
 # API
 bun install && bun run dev        # http://localhost:3000 (docs em /docs)
 
-# Docker (quando o engine estiver online)
-docker build -t tiophill:local .
+# Docker
+docker pull ghcr.io/dinhosilwa/tiophill:latest
 docker compose up -d
 docker logs tiophill | grep api_key.generated
 
@@ -60,14 +60,12 @@ docker logs tiophill | grep api_key.generated
 
 ## Pendências
 
-- **BL-18:** tag `v1.0.0`, pacote GHCR público, validar release.
 - **BL-03:** validar a extensão manualmente no Chrome.
 - **BL-10:** renomear `C:\Projetcs\tiofill` → `tiophill` (bloqueado enquanto a pasta estiver em uso).
-- Alterações desta leva **ainda não commitadas** (aguardando pedido explícito).
+- Leva commitada e enviada (`e82b163`, `f6018b7`, `e887467`); tag `v1.0.0` publicada.
 - `dev-key-123` continua como chave de dev via `.env.example`; em produção usar `tk_…` ou `SEED_API_KEY` própria.
 
 ## Próximo passo recomendado
 
-1. Commitar a leva da SPEC-005 e abrir PR/push para ver o CI.
-2. Criar `v1.0.0`, tornar o pacote GHCR público (BL-18).
-3. Retomar o dashboard da extensão (SPEC-004 / BL-01).
+1. Retomar o dashboard da extensão (SPEC-004 / BL-01).
+2. Validar a extensão manualmente no Chrome (BL-03).

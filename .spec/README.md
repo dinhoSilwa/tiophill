@@ -4,7 +4,7 @@
 > Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
 
 **Última atualização:** 2026-11-28
-**Estado atual:** API v1, extensão MVP, demo, site e entrega Docker/CI (SPEC-005) implementados e validados localmente. Dashboard/histórico da extensão proposto e aguardando aprovação.
+**Estado atual:** API v1, extensão MVP, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.0` pública no GHCR. Dashboard/histórico da extensão proposto e aguardando aprovação.
 
 ---
 

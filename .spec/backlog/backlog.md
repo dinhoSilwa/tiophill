@@ -25,7 +25,7 @@
 | BL-15 | Documentar schemas no OpenAPI além do básico | P3 | todo | melhorar exemplos e respostas de erro |
 | BL-16 | Resolver conflitos da SPEC-005 antes de implementar | P0 | done | créditos removidos; seed `tk_` (DEC-027); CORS 403 definido (DEC-028) |
 | BL-17 | Validar build/execução Docker quando o engine estiver online | P1 | done | build ok; container read-only/volume, `/health` 200, healthcheck healthy |
-| BL-18 | Criar tag `v1.0.0`, tornar o pacote GHCR público e validar o release | P1 | todo | após o merge do SPEC-005 |
+| BL-18 | Criar tag `v1.0.0`, tornar o pacote GHCR público e validar o release | P1 | done | release `46196230020`; tags `1.0.0`, `1.0`, `latest`; pull anônimo ok |
 
 ## Concluído
 
