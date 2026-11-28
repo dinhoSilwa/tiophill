@@ -1,0 +1,37 @@
+.spec/context/decisions.md
+  s_648a10005cfa7d::t_73aa82d6c9cd13 165-170
+.spec/specs/ci-docker.md
+  s_648a10005cfa7d::t_e1d950295c854c 185
+  s_648a10005cfa7d::t_4ea684850b665d 64
+.spec/handoffs/2026-11-28-deploy-dokploy.md
+  s_648a10005cfa7d::t_e9b6512d15e61f 1-71
+.spec/backlog/backlog.md
+  s_648a10005cfa7d::t_628ea089e0f7f9 45
+.spec/README.md
+  s_648a10005cfa7d::t_39db31078b4a2f 61
+  s_648a10005cfa7d::t_9a5970da8e1daa 40-41
+  s_648a10005cfa7d::t_553ad2a5bba209 7
+docker-compose.yml
+  s_648a10005cfa7d::t_dda57b2d37cfcb 38-41
+  s_648a10005cfa7d::t_920db4bf2db959 8
+README.md
+  s_648a10005cfa7d::t_2850971e34b3c7 154
+  s_648a10005cfa7d::t_8a56434540c26a 147
+  s_648a10005cfa7d::t_79fd68647eab12 173-192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "82739e2c5846b985fc7beb1ab55a4ae7a06f516a",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
