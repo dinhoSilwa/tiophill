@@ -1,0 +1,91 @@
+.gitignore
+  s_648a10005cfa7d::t_61af6e3e32abbb 1-7
+bun.lock
+  s_648a10005cfa7d::t_ab064d7b10696c 1-337
+data/bins.json
+  s_648a10005cfa7d::t_a49a7c29cb6dc5 1-7
+data/cidades.json
+  s_648a10005cfa7d::t_932eaa64a5e62f 1-31
+data/nomes.json
+  s_648a10005cfa7d::t_eb87b08040b47a 1-17
+package.json
+  s_648a10005cfa7d::t_36ee5538dd3c26 1-30
+scripts/seed.ts
+  s_648a10005cfa7d::t_6e7df7c486c9d4 1-9
+src/cache/apiKeys.ts
+  s_648a10005cfa7d::t_1458120419dd63 1-31
+src/cache/idempotency.ts
+  s_648a10005cfa7d::t_ce8a49e6d275bc 1-36
+src/data.ts
+  s_648a10005cfa7d::t_2aa66b5f9ffe1e 1-41
+src/db/connection.ts
+  s_648a10005cfa7d::t_8c8f92d9a38041 1-35
+src/docs.ts
+  s_648a10005cfa7d::t_cf57b6e500f26a 1-231
+src/errors.ts
+  s_648a10005cfa7d::t_4b3b5d67a25bc5 1-13
+src/generators/cartao.ts
+  s_648a10005cfa7d::t_3fab1febd52ed6 1-71
+src/generators/cnpj.ts
+  s_648a10005cfa7d::t_f38225144919f9 1-71
+src/generators/cpf.ts
+  s_648a10005cfa7d::t_eec667ad5aa17f 1-56
+src/generators/pessoa.ts
+  s_648a10005cfa7d::t_bbd86d2fa20860 1-86
+src/index.ts
+  s_648a10005cfa7d::t_ef2a3f9addb02e 1-68
+src/middleware/auth.ts
+  s_648a10005cfa7d::t_73e72c7b96f660 1-20
+src/middleware/error.ts
+  s_648a10005cfa7d::t_a9a257291499be 1-34
+src/middleware/rateLimit.ts
+  s_648a10005cfa7d::t_523005232dc48e 1-65
+src/middleware/requestLogger.ts
+  s_648a10005cfa7d::t_e885805d27e8a6 1-24
+src/routes/cartao.ts
+  s_648a10005cfa7d::t_27527d8c6332ee 1-20
+src/routes/cnpj.ts
+  s_648a10005cfa7d::t_6477faa70de953 1-33
+src/routes/cpf.ts
+  s_648a10005cfa7d::t_f0a0c02580a1bf 1-12
+src/routes/pessoas.ts
+  s_648a10005cfa7d::t_46b7ea5845d7b0 1-12
+src/routes/validar.ts
+  s_648a10005cfa7d::t_bfe04d6f57ef30 1-44
+src/server.ts
+  s_648a10005cfa7d::t_09ce360d650dd3 1-18
+src/telemetry.ts
+  s_648a10005cfa7d::t_39f3a53405b0c3 1-8
+src/types/express.d.ts
+  s_648a10005cfa7d::t_9d9a862895a799 1-12
+src/utils/random.ts
+  s_648a10005cfa7d::t_af6f90409a3963 1-16
+src/utils/text.ts
+  s_648a10005cfa7d::t_c4a8416a63d54b 1-10
+src/validators/cnpj.ts
+  s_648a10005cfa7d::t_4df4a7ccb6d877 1-62
+src/validators/cpf.ts
+  s_648a10005cfa7d::t_81fba302750c38 1-35
+tests/api.test.ts
+  s_648a10005cfa7d::t_6041c5f7838880 1-216
+tests/generators.test.ts
+  s_648a10005cfa7d::t_390defd1131fd1 1-99
+tsconfig.json
+  s_648a10005cfa7d::t_330b56789336b2 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b0871b96635ef3d9fbd76ebd8a9f885a65513fd5",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "unknown"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
