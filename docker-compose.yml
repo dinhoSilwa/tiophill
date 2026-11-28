@@ -1,6 +1,7 @@
 services:
   api:
     image: ghcr.io/dinhosilwa/tiophill:latest
+    pull_policy: always
     container_name: tiophill
     ports:
       # Exposta só no loopback; o acesso público deve passar pelo proxy com TLS.
