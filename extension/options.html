@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>tiophill — Opções</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 460px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
+    h1 { font-size: 18px; }
+    label { display: block; font-size: 13px; margin: 16px 0 4px; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: 9px; font-size: 14px; border: 1px solid #ccc; border-radius: 8px; }
+    .help { font-size: 12px; color: #666; margin-top: 4px; }
+    button { margin-top: 20px; padding: 9px 16px; font-size: 14px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    #msg { margin-left: 12px; font-size: 13px; color: #15803d; }
+  </style>
+</head>
+<body>
+  <h1>tiophill — Opções</h1>
+
+  <label for="apiKey">API key</label>
+  <input id="apiKey" type="text" autocomplete="off" placeholder="sua chave (ex.: dev-key-123)" />
+  <p class="help">Enviada no header <code>x-api-key</code>. Fica salva apenas neste navegador (chrome.storage.local).</p>
+
+  <label for="baseUrl">URL do backend</label>
+  <input id="baseUrl" type="text" autocomplete="off" />
+  <p class="help">Base da API v1 (padrão: http://localhost:3000/v1).</p>
+
+  <button id="save">Salvar</button><span id="msg"></span>
+
+  <script src="options.js"></script>
+</body>
+</html>
