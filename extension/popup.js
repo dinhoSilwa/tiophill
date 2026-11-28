@@ -19,6 +19,7 @@ async function fetchPessoa({ apiKey, baseUrl }) {
       const j = await res.json();
       if (j && j.error && j.error.message) detail = j.error.message;
     } catch (_) { /* ignore */ }
+    if (res.status === 401) detail += ' — confira a API key nas opções.';
     throw new Error(detail);
   }
   return res.json();

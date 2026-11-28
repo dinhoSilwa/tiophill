@@ -5,6 +5,7 @@ import { IdempotencyStore } from './cache/idempotency';
 import { createDb, seedDevKey, type DB } from './db/connection';
 import { openapiSpec } from './docs';
 import { auth } from './middleware/auth';
+import { cors } from './middleware/cors';
 import { errorHandler, notFound } from './middleware/error';
 import { rateLimit, type RateLimitConfig } from './middleware/rateLimit';
 import { requestLogger } from './middleware/requestLogger';
@@ -38,6 +39,7 @@ export function createApp(options: AppOptions = {}): AppBundle {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
   app.use(requestLogger);
+  app.use(cors);
 
   app.get('/openapi.json', (_req, res) => {
     res.json(openapiSpec);
