@@ -1,0 +1,31 @@
+{
+  "logradouros": [
+    "Rua das Flores", "Rua São João", "Avenida Brasil", "Rua da Paz",
+    "Avenida Paulista", "Rua dos Andradas", "Rua XV de Novembro",
+    "Avenida Atlântica", "Rua Dom Pedro II", "Rua Marechal Deodoro",
+    "Rua Tiradentes", "Avenida Beira-Mar", "Rua Coronel Silva",
+    "Travessa do Sol", "Alameda Santos"
+  ],
+  "cidades": [
+    { "cidade": "São Paulo", "uf": "SP", "cepPrefix": "01", "ddd": "11", "bairros": ["Centro", "Bela Vista", "Pinheiros", "Vila Mariana", "Perdizes"] },
+    { "cidade": "Campinas", "uf": "SP", "cepPrefix": "13", "ddd": "19", "bairros": ["Cambuí", "Centro", "Taquaral"] },
+    { "cidade": "Rio de Janeiro", "uf": "RJ", "cepPrefix": "20", "ddd": "21", "bairros": ["Copacabana", "Centro", "Tijuca", "Botafogo"] },
+    { "cidade": "Belo Horizonte", "uf": "MG", "cepPrefix": "30", "ddd": "31", "bairros": ["Savassi", "Centro", "Pampulha"] },
+    { "cidade": "Curitiba", "uf": "PR", "cepPrefix": "80", "ddd": "41", "bairros": ["Batel", "Centro", "Água Verde"] },
+    { "cidade": "Porto Alegre", "uf": "RS", "cepPrefix": "90", "ddd": "51", "bairros": ["Moinhos de Vento", "Centro", "Cidade Baixa"] },
+    { "cidade": "Florianópolis", "uf": "SC", "cepPrefix": "88", "ddd": "48", "bairros": ["Centro", "Trindade", "Lagoa"] },
+    { "cidade": "Salvador", "uf": "BA", "cepPrefix": "40", "ddd": "71", "bairros": ["Pelourinho", "Barra", "Itapuã"] },
+    { "cidade": "Recife", "uf": "PE", "cepPrefix": "50", "ddd": "81", "bairros": ["Boa Viagem", "Recife Antigo", "Casa Forte"] },
+    { "cidade": "Fortaleza", "uf": "CE", "cepPrefix": "60", "ddd": "85", "bairros": ["Meireles", "Centro", "Aldeota"] },
+    { "cidade": "Brasília", "uf": "DF", "cepPrefix": "70", "ddd": "61", "bairros": ["Asa Sul", "Asa Norte", "Sudoeste"] },
+    { "cidade": "Goiânia", "uf": "GO", "cepPrefix": "74", "ddd": "62", "bairros": ["Setor Bueno", "Centro", "Setor Marista"] },
+    { "cidade": "Manaus", "uf": "AM", "cepPrefix": "69", "ddd": "92", "bairros": ["Adrianópolis", "Centro", "Pontão"] },
+    { "cidade": "Belém", "uf": "PA", "cepPrefix": "66", "ddd": "91", "bairros": ["Batista Campos", "Nazaré", "Umarizal"] },
+    { "cidade": "Natal", "uf": "RN", "cepPrefix": "59", "ddd": "84", "bairros": ["Ponta Negra", "Tirol", "Centro"] },
+    { "cidade": "João Pessoa", "uf": "PB", "cepPrefix": "58", "ddd": "83", "bairros": ["Tambaú", "Centro", "Manaíra"] },
+    { "cidade": "Vitória", "uf": "ES", "cepPrefix": "29", "ddd": "27", "bairros": ["Praia do Canto", "Centro", "Jardim da Penha"] },
+    { "cidade": "Campo Grande", "uf": "MS", "cepPrefix": "79", "ddd": "67", "bairros": ["Centro", "Jardim dos Estados", "Coophavila"] },
+    { "cidade": "Cuiabá", "uf": "MT", "cepPrefix": "78", "ddd": "65", "bairros": ["Centro", "Goiabeiras", "Jardim Itália"] },
+    { "cidade": "Maceió", "uf": "AL", "cepPrefix": "57", "ddd": "82", "bairros": ["Ponta Verde", "Centro", "Pajuçara"] }
+  ]
+}
