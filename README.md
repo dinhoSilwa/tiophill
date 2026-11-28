@@ -5,6 +5,11 @@
 <h1 align="center">tiophill</h1>
 
 <p align="center">
+  <a href="https://github.com/dinhoSilwa/tiophill/actions/workflows/ci.yml"><img src="https://github.com/dinhoSilwa/tiophill/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/dinhoSilwa/tiophill/pkgs/container/tiophill"><img src="https://img.shields.io/badge/ghcr.io-tiophill-blue" alt="GHCR" /></a>
+</p>
+
+<p align="center">
   API de geração e validação de dados sintéticos brasileiros (CPF, CNPJ, pessoas e cartões) + extensão do Chrome que preenche formulários com esses dados.
 </p>
 
@@ -41,7 +46,8 @@ O projeto segue 12-factor: tudo vem de variáveis de ambiente. Copy `.env.exampl
 |---|---|---|
 | `PORT` | `3000` | Porta do servidor HTTP |
 | `DB_PATH` | `data/app.db` | Caminho do SQLite (WAL). Use `:memory:` para efêmero |
-| `SEED_API_KEY` | `dev-key-123` | Chave semeada no boot |
+| `SEED_API_KEY` | *(vazio)* | Chave semeada no boot; se ausente e o banco estiver vazio, gera uma `tk_…` (o `.env.example` sugere `dev-key-123` em dev) |
+| `CORS_ORIGINS` | *(vazio = todas)* | Origens permitidas, separadas por vírgula (ex.: `chrome-extension://<ID>`) |
 | `RATE_LIMIT_PER_S` | `10` | Tokens por segundo (por chave) |
 | `RATE_LIMIT_BURST` | `30` | Burst do token bucket |
 | `TIOPHILL_DATA_DIR` | `data` | Diretório dos JSONs (nomes/cidades/bins) |
@@ -51,7 +57,10 @@ O projeto segue 12-factor: tudo vem de variáveis de ambiente. Copy `.env.exampl
 
 Todas as rotas `/v1` exigem o header `x-api-key`.
 
-No boot, a chave `dev-key-123` é semeada automaticamente (`SEED_API_KEY`). Ela fica no banco, em `data/app.db`, na tabela `api_keys`.
+No boot, o seed decide a chave em duas etapas:
+
+- **`SEED_API_KEY` definida:** insere a chave (`INSERT OR IGNORE`) e emite o evento `api_key.seeded` quando ela é nova. O `.env.example` sugere `dev-key-123` para desenvolvimento.
+- **`SEED_API_KEY` ausente/vazia:** se o banco não tiver nenhuma chave, gera uma `tk_…`, insere e loga **uma única vez** (evento `api_key.generated`). Reiniciar não recria.
 
 Para usar outra chave:
 
@@ -63,7 +72,7 @@ SEED_API_KEY=minha-chave-secreta bun run dev
 bun -e "import {Database} from 'bun:sqlite'; const db=new Database('data/app.db'); db.prepare('INSERT OR IGNORE INTO api_keys (key) VALUES (?)').run('minha-chave-secreta'); db.close();"
 ```
 
-> `SEED_API_KEY` só **insere** se a chave não existir. Chaves antigas permanecem válidas. O cache de chaves é carregado no boot — reinicie após alterar o banco.
+> Chaves antigas permanecem válidas. O cache de chaves é carregado no boot — reinicie após alterar o banco.
 
 ```bash
 curl -H "x-api-key: dev-key-123" http://localhost:3000/v1/cpf
@@ -116,10 +125,50 @@ As rotas `POST /validar` aceitam o header opcional `Idempotency-Key`. A resposta
 
 - Swagger UI: `http://localhost:3000/docs`
 - Especificação OpenAPI: `http://localhost:3000/openapi.json`
+- Health check: `GET /health` → `{ "status": "ok", "uptime": 12.34 }` (sem auth e sem rate limit)
 
 ## Telemetria
 
-Eventos em NDJSON no `stdout`: `request.completed`, `auth.failed` e `rate_limit.exceeded`. Desligue com `TELEMETRY_DISABLED=1`.
+Eventos em NDJSON no `stdout`: `request.completed`, `auth.failed`, `rate_limit.exceeded`, `api_key.seeded` e `api_key.generated`. Desligue com `TELEMETRY_DISABLED=1`.
+
+## Rodando com Docker
+
+Imagem multi-stage sobre `oven/bun:1.3-slim`, publicada no GHCR quando uma tag `v*` é enviada.
+
+### Docker Compose
+
+```bash
+mkdir tiophill && cd tiophill
+curl -fsSLO https://raw.githubusercontent.com/dinhoSilwa/tiophill/main/docker-compose.yml
+docker compose up -d
+docker logs tiophill | grep api_key.generated
+```
+
+A chave `tk_…` é exibida **uma única vez**; o banco fica em `./data-db` e sobrevive a restarts. Para definir a chave você mesmo, descomente `SEED_API_KEY` no `docker-compose.yml`.
+
+### Alternativa: docker run
+
+```bash
+docker run -d --name tiophill \
+  -p 3000:3000 \
+  -v "$PWD/data-db:/app/data-db" \
+  --read-only --tmpfs /tmp \
+  --security-opt no-new-privileges:true \
+  --cap-drop ALL \
+  ghcr.io/dinhosilwa/tiophill:latest
+```
+
+### Variáveis de produção
+
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `SEED_API_KEY` | *(vazio)* | Chave semeada no boot; ausente e banco vazio → gera `tk_…` |
+| `CORS_ORIGINS` | *(vazio = todas)* | Origens permitidas, separadas por vírgula |
+| `DB_PATH` | `/app/data-db/app.db` | SQLite (WAL) no volume persistente |
+| `RATE_LIMIT_PER_S` | `10` | Tokens/s por chave |
+| `RATE_LIMIT_BURST` | `30` | Burst do bucket |
+
+Para usar a extensão com o container, aponte a URL do backend para `http://localhost:3000/v1` e, se `CORS_ORIGINS` estiver definido, inclua a origem `chrome-extension://<ID>`.
 
 ## Extensão do Chrome
 
@@ -134,7 +183,7 @@ Extensão em Manifest V3 na pasta [`extension/`](extension). Ela identifica os c
 
 Clique no ícone → **Configurar API key**:
 
-- **API key:** `dev-key-123` (a chave semeada pelo backend)
+- **API key:** `dev-key-123` (sugerida pelo `.env.example`; em Docker/banco novo, use a chave `tk_…` logada no boot)
 - **URL do backend:** `http://localhost:3000/v1`
 
 A chave é salva apenas localmente em `chrome.storage.local` (nunca é hardcoded).
@@ -165,6 +214,9 @@ tests/                 # api.test.ts, generators.test.ts
 scripts/seed.ts        # cria o banco e semeia a chave
 extension/             # extensão Chrome (MV3)
 data/                  # nomes.json, cidades.json, bins.json + app.db (WAL)
+Dockerfile             # imagem multi-stage (Bun)
+docker-compose.yml     # execução endurecida (read-only, cap-drop ALL)
+.github/workflows/     # CI e release para o GHCR
 ```
 
 ## Aviso de uso

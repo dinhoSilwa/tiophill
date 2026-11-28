@@ -1,6 +1,6 @@
 # Backlog
 
-- **Atualizado:** 2026-11-28
+- **Atualizado:** 2026-11-28 (pós-SPEC-005)
 - Prioridade: **P0** (bloqueia/urgente), **P1** (próximo), **P2** (depois), **P3** (ideia).
 - Status: `todo`, `doing`, `done`, `blocked`.
 
@@ -19,10 +19,13 @@
 | BL-09 | Publicar o site (GitHub Pages ou similar) | P2 | todo | site é estático; playground depende de API local |
 | BL-10 | Renomear diretório local `C:\Projetcs\tiofill` → `tiophill` | P1 | blocked | bloqueado enquanto a sessão trava a pasta; script pronto |
 | BL-11 | Gestão de API keys (criar/revogar via API) | P3 | todo | hoje só semeadura/INSERT manual + restart |
-| BL-12 | CI (GitHub Actions: `bun test` + `typecheck`) | P2 | todo | proteção contra regressões |
+| BL-12 | CI/CD + empacotamento Docker (SPEC-005) | P1 | done | Dockerfile, `.dockerignore`, compose, `/health`, `CORS_ORIGINS`, workflows ci/release, badges, README Docker |
 | BL-13 | Captura em background (service worker) para histórico confiável | P3 | todo | só se o popup se mostrar insuficiente |
 | BL-14 | Gráfico de preenchimentos por dia no painel | P3 | todo | fase MVP3 |
 | BL-15 | Documentar schemas no OpenAPI além do básico | P3 | todo | melhorar exemplos e respostas de erro |
+| BL-16 | Resolver conflitos da SPEC-005 antes de implementar | P0 | done | créditos removidos; seed `tk_` (DEC-027); CORS 403 definido (DEC-028) |
+| BL-17 | Validar build/execução Docker quando o engine estiver online | P1 | done | build ok; container read-only/volume, `/health` 200, healthcheck healthy |
+| BL-18 | Criar tag `v1.0.0`, tornar o pacote GHCR público e validar o release | P1 | todo | após o merge do SPEC-005 |
 
 ## Concluído
 
@@ -37,3 +40,5 @@
 | — | Demo de cadastro | 2026-11 |
 | — | Design system pixel-retrô + landing page | 2026-11-28 |
 | — | `.spec` (contexto, decisões, specs, backlog, handoffs) | 2026-11-28 |
+| — | Rate limit default 10 req/s + burst 30 (DEC-026) | 2026-11-28 |
+| — | SPEC-005: Docker, CI/GHCR, `/health`, seed `tk_`, CORS allowlist | 2026-11-28 |

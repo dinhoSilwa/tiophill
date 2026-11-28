@@ -4,7 +4,7 @@
 > Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
 
 **Última atualização:** 2026-11-28
-**Estado atual:** API v1, extensão MVP, demo e site entregues. Dashboard/histórico da extensão proposto e aguardando aprovação.
+**Estado atual:** API v1, extensão MVP, demo, site e entrega Docker/CI (SPEC-005) implementados e validados localmente. Dashboard/histórico da extensão proposto e aguardando aprovação.
 
 ---
 
@@ -31,11 +31,13 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 │  ├─ api.md                     API v1 (implementado)
 │  ├─ extension.md               extensão Chrome (implementado)
 │  ├─ site.md                    design system + landing (implementado)
+│  ├─ ci-docker.md               Docker + CI/GHCR (implementado)
 │  └─ extension-dashboard.md     histórico/gestão (proposta)
 ├─ backlog/
 │  └─ backlog.md                 próximos itens (BL-##)
 └─ handoffs/
-   └─ 2026-11-28-contexto-inicial.md   estado da sessão (HO-###)
+   ├─ 2026-11-28-contexto-inicial.md      estado inicial (HO-001)
+   └─ 2026-11-28-spec-005-docker-ci.md    entrega Docker/CI (HO-002)
 ```
 
 ## Convenções
@@ -55,11 +57,12 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 
 ## Atalhos
 
-- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-contexto-inicial.md)
+- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-spec-005-docker-ci.md)
 - Decisões → [decisions.md](context/decisions.md)
 - Pendências → [backlog.md](backlog/backlog.md)
 - API → [specs/api.md](specs/api.md)
 - Extensão → [specs/extension.md](specs/extension.md)
 - Site → [specs/site.md](specs/site.md)
+- Docker/CI → [specs/ci-docker.md](specs/ci-docker.md)
 - Dashboard (proposta) → [specs/extension-dashboard.md](specs/extension-dashboard.md)
 - Visão geral → [context/overview.md](context/overview.md)

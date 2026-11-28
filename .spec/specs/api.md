@@ -20,6 +20,7 @@ Gerar e validar dados sintéticos brasileiros (CPF, CNPJ, pessoas e cartões) vi
 | RF-API-07 | Exigir `x-api-key` em `/v1` |
 | RF-API-08 | Aplicar rate limit por chave e idempotência nos validadores |
 | RF-API-09 | Expor OpenAPI e Swagger UI |
+| RF-API-10 | Expor `GET /health` sem auth, sem rate limit (healthcheck Docker) |
 
 ## Requisitos não funcionais
 
@@ -31,9 +32,12 @@ Gerar e validar dados sintéticos brasileiros (CPF, CNPJ, pessoas e cartões) vi
 ## Base e autenticação
 
 - **Base URL:** `http://localhost:3000/v1`
-- **Header obrigatório:** `x-api-key: dev-key-123` (chave semeada; ver DEC-006)
+- **Header obrigatório:** `x-api-key`. Seed (DEC-027): com `SEED_API_KEY` a chave é inserida (`.env.example` usa `dev-key-123` em dev); sem ela e com banco vazio, uma chave `tk_…` é gerada e logada uma única vez.
 - **Content-Type:** `application/json` nos POSTs
 - **Docs:** `GET /docs` (Swagger UI) e `GET /openapi.json` (fora de `/v1`, sem auth)
+- **Health:** `GET /health` → `200 { "status": "ok", "uptime": <segundos> }`, sem auth e sem rate limit
+
+**CORS** (DEC-028): `CORS_ORIGINS` vazio libera todas as origens; preenchido só permite as listadas (`403 CORS_FORBIDDEN` nas demais). Requisições sem `Origin` passam. Headers expostos: `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `Retry-After`.
 
 Erros de auth:
 
@@ -182,6 +186,7 @@ Body: `{ "cnpj": "12.ABC.345/01DE-35" }`.
 | 400 | `VALIDATION_ERROR` | Query/body inválidos; JSON malformado ("Corpo JSON inválido.") |
 | 401 | `MISSING_API_KEY` | Sem header `x-api-key` |
 | 401 | `INVALID_API_KEY` | Chave não cadastrada |
+| 403 | `CORS_FORBIDDEN` | `Origin` não está em `CORS_ORIGINS` |
 | 404 | `NOT_FOUND` | Rota inexistente |
 | 429 | `RATE_LIMITED` | Bucket esgotado (`details.retryAfter`) |
 | 500 | `INTERNAL_ERROR` | Falha inesperada |
@@ -207,17 +212,22 @@ Eventos NDJSON (`ts` inclusa) no stdout:
 | `request.completed` | `requestId`, `apiKey` (ou null), `method`, `path`, `status`, `latencyMs`, `rateLimited` |
 | `auth.failed` | `reason` (`missing`/`invalid`), `path`, `keyLength` (só invalid) |
 | `rate_limit.exceeded` | `apiKey`, `path`, `retryAfter` |
+| `api_key.seeded` | `source: "env"` (emitido quando a chave de `SEED_API_KEY` é nova) |
+| `api_key.generated` | `apiKey`, `message` (chave `tk_…` gerada em banco vazio; exibida uma vez) |
 
 Nunca loga o valor da chave nem dados gerados. `TELEMETRY_DISABLED=1` desliga.
 
 ## Critérios de aceite
 
-- [x] `bun test` passa (20 testes).
+- [x] `bun test` passa (25 testes).
 - [x] `bun run typecheck` sem erros.
 - [x] `curl -H "x-api-key: dev-key-123" .../v1/cpf` → 200; sem chave → 401; chave errada → 401.
 - [x] `OPTIONS /v1/cpf` → 204 com headers CORS.
 - [x] Swagger em `/docs` e spec em `/openapi.json`.
 - [x] `POST /validar` com `Idempotency-Key` repetido devolve a mesma resposta.
+- [x] `GET /health` → 200 sem chave.
+- [x] `CORS_ORIGINS` lista origem permitida, rejeita não listada (403) e libera sem `Origin`.
+- [x] Sem `SEED_API_KEY` e banco vazio, gera uma chave `tk_…` utilizável.
 
 ## Fora de escopo / backlog
 

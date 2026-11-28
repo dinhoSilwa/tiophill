@@ -145,3 +145,20 @@
 - **Contexto:** com 60/s e burst 200 o limite não disparava em uso normal (~6 req/s), parecendo quebrado. O mecanismo foi verificado: com 2/s e burst 3 a 4ª request vira 429; 400 requests em 166 ms geram 205×200 e 195×429.
 - **Decisão:** mudar os defaults para `RATE_LIMIT_PER_S=10` e `RATE_LIMIT_BURST=30`, mantendo tudo configurável por env.
 - **Consequências:** loops e rajadas recebem 429 rapidamente; uso humano e a extensão (1 request por preenchimento) não são afetados. README, `.env.example`, site, specs e teste de defaults atualizados.
+
+### DEC-027 · Seed sem chave padrão + chave gerada `tk_`
+- **Status:** aceito · **Substitui:** parte de DEC-006 (default `dev-key-123`)
+- **Contexto:** em Docker/produção não faz sentido uma chave pública hardcoded; a entrega (SPEC-005 §4) pede geração automática. Créditos não existem (DEC-003).
+- **Decisão:** `seedApiKey` (renomeado de `seedDevKey`): com `SEED_API_KEY` preenchida, `INSERT OR IGNORE` e evento `api_key.seeded` (`source: "env"`) quando é nova; sem ela e com banco vazio, gera `tk_` + `randomBytes(24).toString('base64url')`, insere e emite `api_key.generated` (chave exibida uma única vez). Nenhum crédito é gravado.
+- **Consequências:** reiniciar não recria a chave gerada; o `.env.example` continua semeando `dev-key-123` em dev; testes definem `SEED_API_KEY` explicitamente. **Arquivos:** `src/db/connection.ts`, `src/index.ts`, `scripts/seed.ts`, `tests/api.test.ts`.
+
+### DEC-028 · CORS por allowlist (`CORS_ORIGINS`) + `/health` público
+- **Status:** aceito · **Complementa:** DEC-007
+- **Contexto:** refletir qualquer `Origin` funciona em dev, mas em produção a extensão e o site precisam de uma allowlist; a entrega pediu CORS configurável e healthcheck.
+- **Decisão:** `createCors` lê `CORS_ORIGINS` (vírgula, `trim`, sem vazios). Lista vazia libera todas; preenchida só permite as cadastradas e retorna `403 CORS_FORBIDDEN` (envelope padrão) para as demais. Requisições sem `Origin` passam. `allowedHeaders`: `content-type, x-api-key, idempotency-key`; `exposedHeaders`: `RateLimit-Limit/Remaining/Reset`, `Retry-After`. `GET /health` responde `{ status, uptime }` antes do auth, sem rate limit.
+- **Consequências:** preflight continua antes do auth (DEC-007); healthcheck do Docker e compose usam `/health`. **Arquivos:** `src/middleware/cors.ts`, `src/index.ts`, `.env.example`.
+
+### DEC-029 · Entrega via Docker multi-stage + CI/GHCR
+- **Status:** aceito
+- **Decisão:** empacotar em `oven/bun:1.3-slim` (build com `bun install --frozen-lockfile` + `bun run build`; runtime com `dist/`, `node_modules/` e os JSONs de `data/`); container endurecido (`read_only`, `tmpfs /tmp`, `no-new-privileges`, `cap_drop ALL`, memória 512M) e volume `./data-db` para o SQLite/WAL. CI em push/PR (`typecheck`, `test`, `build`); release em tags `v*` publica no GHCR com tags semver + `latest` e cache GHA.
+- **Consequências:** imagem em `ghcr.io/dinhosilwa/tiophill` (minúsculo); o release normaliza `GITHUB_REPOSITORY` para minúsculas. Build e execução validados localmente (read-only, volume persistente, `/health`, healthcheck `healthy`). **Arquivos:** `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, README.

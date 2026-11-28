@@ -313,11 +313,11 @@ cp .env.example .env</pre>
         <div class="card-grid">
           <article class="card">
             <h3>Chave de desenvolvimento</h3>
-            <p>A chave <code>dev-key-123</code> é semeada automaticamente por <code>SEED_API_KEY</code> no boot e armazenada em <code>data/app.db</code>, na tabela <code>api_keys</code>.</p>
+            <p>O <code>.env.example</code> semeia <code>dev-key-123</code> via <code>SEED_API_KEY</code> no boot, na tabela <code>api_keys</code> de <code>data/app.db</code>.</p>
           </article>
           <article class="card">
-            <h3>Chave própria</h3>
-            <p>Defina <code>SEED_API_KEY=minha-chave-secreta</code> antes de iniciar. A variável insere a chave se ela ainda não existir; chaves antigas permanecem válidas.</p>
+            <h3>Chave gerada</h3>
+            <p>Sem <code>SEED_API_KEY</code> e com o banco vazio, a API gera uma chave <code>tk_…</code> e a loga uma única vez. Defina <code>SEED_API_KEY=minha-chave-secreta</code> para escolher a sua.</p>
             <div class="code">
               <div class="code__bar">
                 <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>

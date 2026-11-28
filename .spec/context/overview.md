@@ -22,6 +22,7 @@ Desenvolvedores, QA e times de produto que precisam de dados de teste brasileiro
 - **Extensão Chrome MV3**: identifica campos do formulário e preenche com uma pessoa sintética coerente.
 - **Demo** de cadastro (`demo/cadastro.html`) para testar a extensão.
 - **Site** de apresentação (landing) com design system próprio pixel-retrô.
+- **Entrega**: Dockerfile multi-stage, compose endurecido, `GET /health`, CI (typecheck/test/build) e release no GHCR por tag.
 - README e este `.spec`.
 
 ## Fora de escopo (explícito)
@@ -46,13 +47,14 @@ Desenvolvedores, QA e times de produto que precisam de dados de teste brasileiro
 
 | Área | Estado |
 |---|---|
-| API v1 | Estável — 20 testes, typecheck ok |
+| API v1 | Estável — 25 testes, typecheck/build ok |
 | Extensão | MVP funcional; **não validada em navegador nesta sessão** |
 | Demo | Pronta |
-| Site | Pronto, commitado (não hospedado) |
+| Site | Pronto (não hospedado) |
+| Docker/CI | Implementado; build e container validados localmente |
 | Dashboard da extensão | **Proposta** aguardando aprovação |
 
-- **Próximo passo planejado:** histórico/gestão da extensão (`specs/extension-dashboard.md`).
+- **Próximos passos:** publicar `v1.0.0` no GHCR (BL-18); depois histórico/gestão da extensão (`specs/extension-dashboard.md`).
 - **Pendência operacional:** diretório local ainda é `C:\Projetcs\tiofill`; renomear para `tiophill` após fechar a sessão (a pasta fica travada pelo processo atual).
 
 ## Links

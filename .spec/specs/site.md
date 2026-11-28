@@ -17,7 +17,7 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | `#endpoints` | 6 rotas + exemplo `curl` copiável (sem créditos) |
 | `#playground` | Execução real de GET na API local |
 | `#quickstart` | 3 passos (install, seed, dev) |
-| `#autenticacao` | Chave de desenvolvimento vs. chave própria |
+| `#autenticacao` | Chave de desenvolvimento vs. chave gerada (`tk_…`) |
 | `#limites` | Token bucket, idempotência, telemetria |
 | `#extensao` | Instalação, configuração, campos e link para a demo |
 | `#seguranca` | Uso responsável |

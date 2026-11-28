@@ -23,9 +23,11 @@ bun install
 bun run dev        # watch em http://localhost:3000 (Swagger em /docs e /openapi.json)
 bun run start      # sem watch
 bun run build      # bundle em dist/ (target Bun)
-bun run seed       # cria o banco e semeia a chave de dev
+bun run seed       # cria o banco e semeia a chave (SEED_API_KEY ou tk_ gerada)
 bun test           # testes (bun:test)
 bun run typecheck  # tsc --noEmit
+docker build -t tiophill:local .   # imagem multi-stage
+docker compose up -d               # execução endurecida
 ```
 
 ## Estrutura do repositório
@@ -53,6 +55,9 @@ demo/cadastro.html     # formulário de demonstração
 site/                  # landing + design system (styles/, assets/)
 data/                  # nomes.json, cidades.json, bins.json + app.db (WAL)
 .spec/                 # segundo cérebro (este diretório)
+Dockerfile             # build multi-stage + runtime Bun
+docker-compose.yml     # execução endurecida
+.github/workflows/     # ci.yml + release.yml (GHCR)
 tiophilllogo.png       # retrato original (fonte dos ícones)
 ```
 
@@ -61,7 +66,8 @@ tiophilllogo.png       # retrato original (fonte dos ícones)
 ```
 express.json (limite 16kb)
 → requestLogger   (requestId; emite request.completed; loga req.apiKey?.key ?? null)
-→ cors            (OPTIONS responde 204 ANTES do auth)
+→ cors            (OPTIONS responde 204 ANTES do auth; allowlist CORS_ORIGINS)
+→ /health         (sem auth, sem rate limit)
 → /openapi.json + /docs
 → /v1
     → auth        (x-api-key)
@@ -89,7 +95,7 @@ CREATE TABLE IF NOT EXISTS api_keys (
 - PRAGMAs: `journal_mode=WAL`, `synchronous=NORMAL`, `foreign_keys=ON`.
 - **Nenhum dado gerado é persistido**; o banco só guarda API keys.
 - `ApiKeyCache` carrega as chaves em memória no boot (sem SQL por requisição). Inserir chave direto no banco exige **reiniciar** o servidor.
-- `seedDevKey` faz `INSERT OR IGNORE` com `SEED_API_KEY` (padrão `dev-key-123`) — não sobrescreve nem invalida chaves antigas.
+- `seedApiKey` (DEC-027): com `SEED_API_KEY` faz `INSERT OR IGNORE` e emite `api_key.seeded`; sem ela e com banco vazio gera `tk_…`, insere e emite `api_key.generated` (exibida uma única vez). Não sobrescreve nem invalida chaves antigas.
 
 ## Configuração (env)
 
@@ -97,7 +103,8 @@ CREATE TABLE IF NOT EXISTS api_keys (
 |---|---|---|
 | `PORT` | `3000` | Porta HTTP |
 | `DB_PATH` | `data/app.db` | SQLite (WAL); `:memory:` para efêmero |
-| `SEED_API_KEY` | `dev-key-123` | Chave semeada no boot |
+| `SEED_API_KEY` | *(vazio)* | Chave semeada; ausente + banco vazio → gera `tk_…` (`.env.example` sugere `dev-key-123`) |
+| `CORS_ORIGINS` | *(vazio = todas)* | Origens permitidas, separadas por vírgula |
 | `RATE_LIMIT_PER_S` | `10` | Tokens/s por chave |
 | `RATE_LIMIT_BURST` | `30` | Burst do bucket |
 | `TIOPHILL_DATA_DIR` | `data` | Diretório dos JSONs |
@@ -107,9 +114,10 @@ O Bun carrega `.env` automaticamente; `.env.example` documenta as variáveis.
 
 ## Testes e validação
 
-- `tests/api.test.ts` e `tests/generators.test.ts` — 20 testes em `bun test`.
-- `bun run typecheck` sem erros.
+- `tests/api.test.ts` e `tests/generators.test.ts` — 25 testes em `bun test`.
+- `bun run typecheck` sem erros; `bun run build` gera `dist/server.js`.
 - A extensão **não** tem testes automatizados; a validação foi de sintaxe/manifest, não de UI no navegador.
+- Docker: `docker build` concluído e container validado com read-only, tmpfs, cap-drop e volume; `/health` e healthcheck ok (BL-17).
 
 ## Extensão (resumo)
 
