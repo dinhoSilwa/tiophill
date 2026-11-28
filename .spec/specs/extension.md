@@ -33,7 +33,7 @@ Chaves em `chrome.storage.local`:
 | `apiKey` | `''` | Opções |
 | `baseUrl` | `http://localhost:3000/v1` | Opções |
 
-A página de opções normaliza `baseUrl` removendo barras finais. A chave **nunca** é hardcoded (DEC-014).
+Opções **e** popup normalizam `baseUrl`: removem barras finais e garantem o sufixo `/v1` (adicionado se faltar). O popup normaliza em leitura, então valores salvos antes da v0.1.1 também funcionam. A chave **nunca** é hardcoded (DEC-014).
 
 ## Fluxo de preenchimento
 

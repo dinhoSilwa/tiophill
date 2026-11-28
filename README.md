@@ -208,7 +208,7 @@ Extensão em Manifest V3 na pasta [`extension/`](extension). Ela identifica os c
 Clique no ícone → **Configurar API key**:
 
 - **API key:** `dev-key-123` (sugerida pelo `.env.example`; em Docker/banco novo, use a chave `tk_…` logada no boot)
-- **URL do backend:** `http://localhost:3000/v1`
+- **URL do backend:** `http://localhost:3000/v1` (o `/v1` é adicionado automaticamente se faltar)
 
 A chave é salva apenas localmente em `chrome.storage.local` (nunca é hardcoded).
 

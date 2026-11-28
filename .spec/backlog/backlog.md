@@ -16,7 +16,7 @@
 | BL-06 | Testes automatizados da classificação/content script | P2 | todo | evitar regressão nas regex de campos |
 | BL-07 | UI da extensão (popup/opções) no design pixel-retrô | P3 | todo | hoje é UI neutra |
 | BL-08 | Atalho de teclado para abrir o painel | P3 | todo | `chrome.commands` |
-| BL-09 | Publicar o site (GitHub Pages ou similar) | P2 | todo | site é estático; playground depende de API local |
+| BL-09 | Publicar o site (GitHub Pages ou similar) | P2 | done | Pages legacy `main /`; landing em https://dinhosilwa.github.io/tiophill/site/ |
 | BL-10 | Renomear diretório local `C:\Projetcs\tiofill` → `tiophill` | P1 | blocked | bloqueado enquanto a sessão trava a pasta; script pronto |
 | BL-11 | Gestão de API keys (criar/revogar via API) | P3 | todo | hoje só semeadura/INSERT manual + restart |
 | BL-12 | CI/CD + empacotamento Docker (SPEC-005) | P1 | done | Dockerfile, `.dockerignore`, compose, `/health`, `CORS_ORIGINS`, workflows ci/release, badges, README Docker |
@@ -43,3 +43,4 @@
 | — | Rate limit default 10 req/s + burst 30 (DEC-026) | 2026-11-28 |
 | — | SPEC-005: Docker, CI/GHCR, `/health`, seed `tk_`, CORS allowlist | 2026-11-28 |
 | — | Deploy no Dokploy estabilizado com named volume `tiophill-data` (DEC-030) | 2026-11-28 |
+| — | Segurança: telemetria sem chave (DEC-031), v1.0.1, porta 3000 no loopback, `pull_policy` e rotação manual (DEC-032) | 2026-11-28 |

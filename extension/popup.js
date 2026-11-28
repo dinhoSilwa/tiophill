@@ -1,11 +1,16 @@
 const DEFAULTS = { apiKey: '', baseUrl: 'http://localhost:3000/v1' };
 const $ = (id) => document.getElementById(id);
 
+function normalizeBaseUrl(value) {
+  const base = (value || DEFAULTS.baseUrl).trim().replace(/\/+$/, '');
+  return base.endsWith('/v1') ? base : base + '/v1';
+}
+
 async function getSettings() {
   const s = await chrome.storage.local.get(DEFAULTS);
   return {
     apiKey: (s.apiKey || '').trim(),
-    baseUrl: (s.baseUrl || DEFAULTS.baseUrl).replace(/\/+$/, ''),
+    baseUrl: normalizeBaseUrl(s.baseUrl),
   };
 }
 

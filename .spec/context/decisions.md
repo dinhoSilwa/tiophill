@@ -174,3 +174,9 @@
 - **Contexto:** `request.completed` e `rate_limit.exceeded` gravavam a chave completa no NDJSON do stdout, vazando a credencial para `docker logs` e para a plataforma de deploy.
 - **Decisão:** logar `apiKeyFingerprint` (`sha256(key)` truncado em 12 hex), nunca a chave. A única exceção permanece `api_key.generated`, que exibe a chave uma vez para o operador capturá-la.
 - **Consequências:** os logs correlacionam requests sem expor o segredo; o campo `apiKey` deixa de aparecer nesses eventos. **Arquivos:** `src/utils/fingerprint.ts`, `src/middleware/requestLogger.ts`, `src/middleware/rateLimit.ts`.
+
+### DEC-032 · Produção: porta 3000 só no loopback + `pull_policy: always`
+- **Status:** aceito · **Complementa:** DEC-028/029/030
+- **Contexto:** a API é exposta por domínio com HTTPS (Traefik). Publicar `3000:3000` deixava a API acessível direto por `http://IP:3000`, sem TLS; e `docker compose up` não re-puxa uma imagem `latest` já em cache, então redeploys ficavam na imagem antiga.
+- **Decisão:** publicar a porta somente em `127.0.0.1:3000:3000` (acesso público só pelo proxy TLS) e usar `pull_policy: always` no serviço. Entrega por tag (`v*`) → GHCR → redeploy (webhook do Dokploy guardado localmente em `.env`, ignorado pelo Git).
+- **Consequências:** o `x-api-key` só trafega cifrado; todo redeploy puxa a imagem nova. Desenvolvimento local segue acessando `localhost:3000`. **Arquivos:** `docker-compose.yml`, `.env` (local, ignorado).
