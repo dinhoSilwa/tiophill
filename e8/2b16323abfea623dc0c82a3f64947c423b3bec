@@ -1,0 +1,48 @@
+docker-compose.yml
+  s_648a10005cfa7d::t_791fc359079046 29
+  s_648a10005cfa7d::t_4935c72b7f5fd3 1-28,30-37
+.github/workflows/release.yml
+  s_648a10005cfa7d::t_74793f5bf208cd 1-48
+.github/workflows/ci.yml
+  s_648a10005cfa7d::t_eaa348c3846901 1-21
+.env.example
+  s_648a10005cfa7d::t_d256f41bda22f3 10,16-17
+  s_648a10005cfa7d::t_d5c1334066d71c 11,15
+  s_648a10005cfa7d::t_ad3b453181f64f 18
+src/db/connection.ts
+  s_648a10005cfa7d::t_fc0483154f2a33 2,5,34-62
+scripts/seed.ts
+  s_648a10005cfa7d::t_3453450826753b 1,6-7,10
+src/middleware/cors.ts
+  s_648a10005cfa7d::t_f00f7063100858 2,4-5,8-15,20-22,24-41,43-49
+.dockerignore
+  s_648a10005cfa7d::t_94c5bf4c581cad 1-16
+.gitignore
+  s_648a10005cfa7d::t_ad462e3796e05b 5
+src/index.ts
+  s_648a10005cfa7d::t_553242ff65aa9f 33
+  s_648a10005cfa7d::t_72baa527cb94df 5,8
+  s_648a10005cfa7d::t_0e602da5d57385 42-46
+Dockerfile
+  s_648a10005cfa7d::t_a5f1cc9596a8ef 1-32,34-35
+  s_648a10005cfa7d::t_b45ca65e414305 33
+tests/api.test.ts
+  s_648a10005cfa7d::t_c58c24b575ae09 2-3
+  s_648a10005cfa7d::t_489cb26512ba21 232-307
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e82b16323abfea623dc0c82a3f64947c423b3bec",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
