@@ -1,0 +1,34 @@
+src/middleware/rateLimit.ts
+  s_648a10005cfa7d::t_e1430fceed8d8b 49
+  s_648a10005cfa7d::t_421c4d1e0ad913 4
+.spec/context/decisions.md
+  s_648a10005cfa7d::t_26f797bdc3c570 171-176
+src/utils/fingerprint.ts
+  s_648a10005cfa7d::t_a10a0015c24afc 1-6
+tests/security.test.ts
+  s_648a10005cfa7d::t_52a4b766521ef0 1-55
+README.md
+  s_648a10005cfa7d::t_5412d4122f315a 134-135
+  s_648a10005cfa7d::t_57a52d9b1f14b8 151-152
+src/middleware/requestLogger.ts
+  s_648a10005cfa7d::t_38c51bf60eb675 15
+  s_648a10005cfa7d::t_0acebf9b7ade97 4
+docker-compose.yml
+  s_648a10005cfa7d::t_596475a6f58841 6-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6046b24e8f0dab64c2c80d4fe3e323e3a31e334c",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
