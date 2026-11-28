@@ -1,6 +1,7 @@
 import type { RequestHandler } from 'express';
 import { AppError } from '../errors';
 import { emit } from '../telemetry';
+import { fingerprintApiKey } from '../utils/fingerprint';
 
 interface Bucket {
   tokens: number;
@@ -45,7 +46,7 @@ export function rateLimit(config: RateLimitConfig = {}): RequestHandler {
       buckets.set(record.key, bucket);
       emit({
         event: 'rate_limit.exceeded',
-        apiKey: record.key,
+        apiKeyFingerprint: fingerprintApiKey(record.key),
         path: req.originalUrl.split('?')[0],
         retryAfter,
       });

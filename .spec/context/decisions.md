@@ -168,3 +168,9 @@
 - **Contexto:** com bind mount `./data-db:/app/data-db`, o Dokploy materializa o diretório em `/etc/dokploy/compose/.../code/data-db` como `root:root`; o container roda como `bun` (uid 1000) com `read_only: true` e falha com `SQLITE_CANTOPEN` (errno 14) em crash loop. Exigir `chown` manual em cada host é fricção inaceitável.
 - **Decisão:** usar o **named volume** `tiophill-data:/app/data-db` (declarado no compose com `name: tiophill-data`) em vez de bind mount. Docker inicializa o volume copiando conteúdo e ownership de `/app/data-db` da imagem, que já é `bun:bun` (Dockerfile). Sem `chown`, portável entre laptop, Dokploy e CI; o campo "Volumes / Mounts" da UI do Dokploy fica vazio.
 - **Consequências:** o banco não fica visível numa pasta do host — backup/inspeção por `docker volume inspect` e `docker run --rm -v tiophill-data:/data ... tar`. Bind mount continua possível, mas exige `chown -R 1000:1000`. **Arquivos:** `docker-compose.yml`, `README.md`.
+
+### DEC-031 · Telemetria nunca registra a API key
+- **Status:** aceito · **Complementa:** DEC-011
+- **Contexto:** `request.completed` e `rate_limit.exceeded` gravavam a chave completa no NDJSON do stdout, vazando a credencial para `docker logs` e para a plataforma de deploy.
+- **Decisão:** logar `apiKeyFingerprint` (`sha256(key)` truncado em 12 hex), nunca a chave. A única exceção permanece `api_key.generated`, que exibe a chave uma vez para o operador capturá-la.
+- **Consequências:** os logs correlacionam requests sem expor o segredo; o campo `apiKey` deixa de aparecer nesses eventos. **Arquivos:** `src/utils/fingerprint.ts`, `src/middleware/requestLogger.ts`, `src/middleware/rateLimit.ts`.

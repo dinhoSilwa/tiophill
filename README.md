@@ -131,6 +131,8 @@ As rotas `POST /validar` aceitam o header opcional `Idempotency-Key`. A resposta
 
 Eventos em NDJSON no `stdout`: `request.completed`, `auth.failed`, `rate_limit.exceeded`, `api_key.seeded` e `api_key.generated`. Desligue com `TELEMETRY_DISABLED=1`.
 
+A API key **nunca** é registrada: os eventos usam um fingerprint (`apiKeyFingerprint`, SHA-256 truncado). A única exceção é `api_key.generated`, que mostra a chave uma única vez no boot para você capturá-la.
+
 ## Rodando com Docker
 
 Imagem multi-stage sobre `oven/bun:1.3-slim`, publicada no GHCR quando uma tag `v*` é enviada.
@@ -145,6 +147,8 @@ docker logs tiophill | grep api_key.generated
 ```
 
 A chave `tk_…` é exibida **uma única vez**; o banco fica no volume nomeado `tiophill-data` e sobrevive a restarts e redeploys. Para definir a chave você mesmo, descomente `SEED_API_KEY` no `docker-compose.yml`.
+
+A porta 3000 é publicada só em `127.0.0.1`. Em produção, exponha a API via proxy com HTTPS (ex.: domínio + Let's Encrypt do Dokploy), nunca direto pela internet — o header `x-api-key` precisa trafegar cifrado.
 
 ### Alternativa: docker run
 

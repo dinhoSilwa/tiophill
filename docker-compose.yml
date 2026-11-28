@@ -3,7 +3,8 @@ services:
     image: ghcr.io/dinhosilwa/tiophill:latest
     container_name: tiophill
     ports:
-      - "3000:3000"
+      # Exposta só no loopback; o acesso público deve passar pelo proxy com TLS.
+      - "127.0.0.1:3000:3000"
     volumes:
       - tiophill-data:/app/data-db
     environment:

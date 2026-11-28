@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { RequestHandler } from 'express';
 import { emit } from '../telemetry';
+import { fingerprintApiKey } from '../utils/fingerprint';
 
 export const requestLogger: RequestHandler = (req, res, next) => {
   req.requestId = `req_${randomUUID().replace(/-/g, '')}`;
@@ -11,7 +12,7 @@ export const requestLogger: RequestHandler = (req, res, next) => {
     emit({
       event: 'request.completed',
       requestId: req.requestId,
-      apiKey: req.apiKey?.key ?? null,
+      apiKeyFingerprint: req.apiKey ? fingerprintApiKey(req.apiKey.key) : null,
       method: req.method,
       path: req.originalUrl.split('?')[0],
       status: res.statusCode,
