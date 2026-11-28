@@ -1,0 +1,29 @@
+extension/content.js
+  s_648a10005cfa7d::t_b31d5889ffbf3e 1-135
+extension/popup.html
+  s_648a10005cfa7d::t_99f244bb50e46d 1-26
+extension/manifest.json
+  s_648a10005cfa7d::t_0564407efba657 1-16
+extension/options.html
+  s_648a10005cfa7d::t_0bf63bceeaed82 1-31
+extension/popup.js
+  s_648a10005cfa7d::t_4fb9ae4dc8d6b2 1-130
+extension/options.js
+  s_648a10005cfa7d::t_c730297f3416ca 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "25f8a689a89165e9d3f07c38dc1dcca926de1d95",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
