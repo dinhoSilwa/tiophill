@@ -1,0 +1,22 @@
+extension/manifest.json
+  s_648a10005cfa7d::t_22d13df93fab6d 6-11
+  s_648a10005cfa7d::t_d7331d2bd2e970 19-25
+.env.example
+  s_648a10005cfa7d::t_fc0351e1f65b96 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c060343e4a6968588379817d71598ececd8056c",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
