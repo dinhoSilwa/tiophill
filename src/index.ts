@@ -2,10 +2,10 @@ import express from 'express';
 import swaggerUi from 'swagger-ui-express';
 import { ApiKeyCache } from './cache/apiKeys';
 import { IdempotencyStore } from './cache/idempotency';
-import { createDb, seedDevKey, type DB } from './db/connection';
+import { createDb, seedApiKey, type DB } from './db/connection';
 import { openapiSpec } from './docs';
 import { auth } from './middleware/auth';
-import { cors } from './middleware/cors';
+import { createCors } from './middleware/cors';
 import { errorHandler, notFound } from './middleware/error';
 import { rateLimit, type RateLimitConfig } from './middleware/rateLimit';
 import { requestLogger } from './middleware/requestLogger';
@@ -30,7 +30,7 @@ export interface AppBundle {
 
 export function createApp(options: AppOptions = {}): AppBundle {
   const db = createDb(options.dbPath);
-  if (options.seed !== false) seedDevKey(db);
+  if (options.seed !== false) seedApiKey(db);
 
   const cache = new ApiKeyCache(db);
   const idempotency = new IdempotencyStore();
@@ -39,7 +39,11 @@ export function createApp(options: AppOptions = {}): AppBundle {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
   app.use(requestLogger);
-  app.use(cors);
+  app.use(createCors());
+
+  app.get('/health', (_req, res) => {
+    res.json({ status: 'ok', uptime: process.uptime() });
+  });
 
   app.get('/openapi.json', (_req, res) => {
     res.json(openapiSpec);

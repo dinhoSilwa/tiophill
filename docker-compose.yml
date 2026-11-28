@@ -1,0 +1,37 @@
+services:
+  api:
+    image: ghcr.io/dinhosilwa/tiophill:latest
+    container_name: tiophill
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data-db:/app/data-db
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DB_PATH: /app/data-db/app.db
+      TIOPHILL_DATA_DIR: /app/data
+      # Defina uma chave própria; sem ela e com o banco vazio, uma chave tk_ é gerada e logada uma única vez.
+      # SEED_API_KEY: "sua-chave-secreta"
+      # RATE_LIMIT_PER_S: "10"
+      # RATE_LIMIT_BURST: "30"
+      # CORS_ORIGINS: "chrome-extension://<ID>"
+      # TELEMETRY_DISABLED: "1"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "bun -e \"fetch('http://localhost:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          memory: 512M

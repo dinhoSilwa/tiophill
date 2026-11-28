@@ -1,0 +1,16 @@
+node_modules
+.git
+.github
+.env
+.env.*
+!.env.example
+dist
+coverage
+*.md
+.vscode
+.idea
+data/app.db
+data/app.db-*
+*.db
+*.db-*
+extension/node_modules

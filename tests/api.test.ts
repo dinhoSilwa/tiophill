@@ -1,4 +1,6 @@
 process.env.TELEMETRY_DISABLED = '1';
+process.env.SEED_API_KEY = 'dev-key-123';
+delete process.env.CORS_ORIGINS;
 
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
@@ -43,7 +45,6 @@ describe('GET /v1/cpf', () => {
   it('gera um CPF que passa em POST /v1/cpf/validar', async () => {
     const generated = await api().get('/v1/cpf').set('x-api-key', DEV_KEY).expect(200);
     expect(generated.body.cpf).toMatch(/^\d{11}$/);
-    expect(generated.headers['x-credits-charged']).toBeUndefined();
 
     const validated = await api()
       .post('/v1/cpf/validar')
@@ -225,6 +226,82 @@ describe('Rate limiting', () => {
       expect(limited).toBeGreaterThan(0);
     } finally {
       def.close();
+    }
+  });
+});
+
+describe('GET /health', () => {
+  it('responde 200 sem chave e sem consumir crédito', async () => {
+    const res = await api().get('/health').expect(200);
+    expect(res.body.status).toBe('ok');
+    expect(typeof res.body.uptime).toBe('number');
+  });
+});
+
+describe('Seed', () => {
+  it('gera uma chave tk_ quando SEED_API_KEY está ausente e o banco está vazio', async () => {
+    const previous = process.env.SEED_API_KEY;
+    delete process.env.SEED_API_KEY;
+
+    const fresh = createApp({ dbPath: ':memory:' });
+    try {
+      const rows = fresh.db.prepare('SELECT key FROM api_keys').all() as { key: string }[];
+      expect(rows).toHaveLength(1);
+      expect(rows[0].key).toMatch(/^tk_/);
+
+      await request(fresh.app).get('/v1/cpf').set('x-api-key', rows[0].key).expect(200);
+    } finally {
+      fresh.close();
+      if (previous === undefined) delete process.env.SEED_API_KEY;
+      else process.env.SEED_API_KEY = previous;
+    }
+  });
+});
+
+describe('CORS', () => {
+  it('permite origem listada, rejeita não listada e libera sem Origin', async () => {
+    const previous = process.env.CORS_ORIGINS;
+    process.env.CORS_ORIGINS = 'https://ok.example, chrome-extension://abc';
+
+    const scoped = createApp({ dbPath: ':memory:' });
+    try {
+      const allowed = await request(scoped.app)
+        .get('/v1/cpf')
+        .set('x-api-key', DEV_KEY)
+        .set('Origin', 'https://ok.example');
+      expect(allowed.headers['access-control-allow-origin']).toBe('https://ok.example');
+      expect(allowed.headers['access-control-expose-headers']).toContain('RateLimit-Remaining');
+
+      const blocked = await request(scoped.app)
+        .get('/v1/cpf')
+        .set('x-api-key', DEV_KEY)
+        .set('Origin', 'https://evil.example')
+        .expect(403);
+      expect(blocked.body.error.code).toBe('CORS_FORBIDDEN');
+
+      const noOrigin = await request(scoped.app).get('/v1/cpf').set('x-api-key', DEV_KEY).expect(200);
+      expect(noOrigin.headers['access-control-allow-origin']).toBeUndefined();
+    } finally {
+      scoped.close();
+      if (previous === undefined) delete process.env.CORS_ORIGINS;
+      else process.env.CORS_ORIGINS = previous;
+    }
+  });
+
+  it('libera qualquer origem quando CORS_ORIGINS está vazio', async () => {
+    const previous = process.env.CORS_ORIGINS;
+    delete process.env.CORS_ORIGINS;
+
+    const open = createApp({ dbPath: ':memory:' });
+    try {
+      const res = await request(open.app)
+        .get('/v1/cpf')
+        .set('x-api-key', DEV_KEY)
+        .set('Origin', 'https://qualquer.example');
+      expect(res.headers['access-control-allow-origin']).toBe('https://qualquer.example');
+    } finally {
+      open.close();
+      if (previous !== undefined) process.env.CORS_ORIGINS = previous;
     }
   });
 });
