@@ -1,0 +1,41 @@
+.spec/backlog/backlog.md
+  s_648a10005cfa7d::t_384568a5a14c27 19
+  s_648a10005cfa7d::t_489f8be4248e7e 46
+extension/manifest.json
+  s_648a10005cfa7d::t_ee1a1c4bf59126 4
+extension/options.html
+  s_648a10005cfa7d::t_2aa1030850750b 25
+README.md
+  s_648a10005cfa7d::t_998879a8b2cbaa 211
+extension/popup.js
+  s_648a10005cfa7d::t_a27ca0a7156563 4-8,13
+.spec/README.md
+  s_648a10005cfa7d::t_e9ec165040c7f2 7
+  s_648a10005cfa7d::t_d7bebbe9f9303f 62
+  s_648a10005cfa7d::t_0946e3580a6b26 41-42
+.spec/handoffs/2026-11-28-security-deploy.md
+  s_648a10005cfa7d::t_a2c44d0df23cea 1-15,17-35
+  s_648a10005cfa7d::t_538735f4fccff9 16
+.spec/specs/extension.md
+  s_648a10005cfa7d::t_35b7911ef3f3f9 36
+.spec/context/decisions.md
+  s_648a10005cfa7d::t_bd2bb675f23956 177-182
+extension/options.js
+  s_648a10005cfa7d::t_6815a2799b7619 3-7,11,15-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "84ae529e0c197dd7bdeab18818e16e98e22fc277",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
