@@ -1,0 +1,65 @@
+# tiophill — Segundo cérebro (SDD)
+
+> Compilado vivo de contexto, decisões e especificações do projeto **tiophill**.
+> Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
+
+**Última atualização:** 2026-11-28
+**Estado atual:** API v1, extensão MVP, demo e site entregues. Dashboard/histórico da extensão proposto e aguardando aprovação.
+
+---
+
+## Fluxo SDD (Spec → Drive → Develop)
+
+1. **Spec** — registrar o que será feito, contratos e critérios de aceite antes de codar.
+2. **Drive** — conduzir a implementação em passos pequenos e verificáveis (build, testes, screenshots).
+3. **Develop** — implementar, validar e revisar; corrigir divergências entre spec e código.
+4. **Handoff** — ao encerrar uma sessão, registrar estado, decisões e próximos passos.
+
+Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atualize o documento — não deixe a decisão só no chat.
+
+## Mapa de arquivos
+
+```
+.spec/
+├─ README.md                     ← você está aqui
+├─ context/
+│  ├─ overview.md                escopo, princípios, estado
+│  ├─ stack.md                   stack, comandos, arquitetura, config
+│  ├─ decisions.md               log de decisões (DEC-###)
+│  └─ glossary.md                termos do domínio
+├─ specs/
+│  ├─ api.md                     API v1 (implementado)
+│  ├─ extension.md               extensão Chrome (implementado)
+│  ├─ site.md                    design system + landing (implementado)
+│  └─ extension-dashboard.md     histórico/gestão (proposta)
+├─ backlog/
+│  └─ backlog.md                 próximos itens (BL-##)
+└─ handoffs/
+   └─ 2026-11-28-contexto-inicial.md   estado da sessão (HO-###)
+```
+
+## Convenções
+
+- **IDs:** `DEC-###` (decisão), `SPEC-###` (spec), `BL-##` (backlog), `HO-###` (handoff).
+- **Status:** `proposto`, `aceito`, `implementado`, `descartado` (specs também usam `rascunho`).
+- **Datas:** sempre absolutas, ISO `AAAA-MM-DD`.
+- **Uma decisão por entrada.** Inclua contexto, decisão e consequências.
+- **Spec implementada** deve citar arquivos reais e critérios de aceite verificáveis.
+
+## Como retomar uma sessão (Claude Code)
+
+1. Leia este `README.md`.
+2. Leia o handoff mais recente em `handoffs/`.
+3. Leia o spec da área em que vai mexer (`specs/`).
+4. Antes de encerrar: registre decisões novas e escreva um handoff.
+
+## Atalhos
+
+- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-contexto-inicial.md)
+- Decisões → [decisions.md](context/decisions.md)
+- Pendências → [backlog.md](backlog/backlog.md)
+- API → [specs/api.md](specs/api.md)
+- Extensão → [specs/extension.md](specs/extension.md)
+- Site → [specs/site.md](specs/site.md)
+- Dashboard (proposta) → [specs/extension-dashboard.md](specs/extension-dashboard.md)
+- Visão geral → [context/overview.md](context/overview.md)

@@ -1,0 +1,141 @@
+# Contexto — Decisões (ADR log)
+
+- **Status:** ativo · **Atualizado:** 2026-11-28
+- Log **append-only**: não reescreva o passado. Para mudar algo, crie uma nova decisão e referencie a anterior (`Substitui DEC-XXX`).
+- Datas de 2026-11-28 são **compilação retroativa** das sessões que construíram o projeto.
+
+---
+
+### DEC-001 · Nome do projeto: **tiophill**
+- **Status:** aceito
+- **Contexto:** o projeto começou como "tiofill".
+- **Decisão:** padronizar tudo como **tiophill** (pacote, README, extensão, site, repo).
+- **Consequências:** `package.json`, `bun.lock`, README, extensão e repo usam `tiophill`. O diretório local ainda é `C:\Projetcs\tiofill` — renomear quando a sessão não estiver travando a pasta.
+
+### DEC-002 · Escopo do produto
+- **Status:** aceito
+- **Decisão:** três entregas no mesmo repositório — **API** de dados sintéticos, **extensão Chrome** de preenchimento e **site** de apresentação.
+- **Consequências:** a extensão não gera dados; ela consome a API. O site é estático e reutiliza o design system.
+
+### DEC-003 · Sem monetização
+- **Status:** aceito
+- **Contexto:** houve uma proposta de planos/créditos por rota.
+- **Decisão:** **remover planos e créditos**. Projeto gratuito, sem cobrança e sem contagem de créditos na UI ou nos docs.
+- **Consequências:** endpoints e site não exibem créditos; nada de billing no código.
+
+### DEC-004 · Stack da API
+- **Status:** aceito
+- **Decisão:** **Bun 1.3+** (runtime, PM, testes, `bun:sqlite`) + **Express 4** + **TypeScript strict ESM**.
+- **Consequências:** usar `bun test` e `tsc --noEmit`; evitar dependências que exijam Node-only.
+
+### DEC-005 · Persistência mínima
+- **Status:** aceito
+- **Decisão:** SQLite (WAL) guarda **apenas a tabela `api_keys`**. Nenhum dado gerado é persistido.
+- **Motivo:** geração é stateless; minimiza dados sensíveis e complexidade.
+- **Consequências:** reiniciar a API não apaga dados (não há dados). Idempotência e rate limit são só em memória (ver DEC-009/010).
+
+### DEC-006 · Autenticação por API key semeada
+- **Status:** aceito
+- **Decisão:** header `x-api-key` em todas as rotas `/v1`; chave de dev `dev-key-123` semeada no boot via `SEED_API_KEY`; `INSERT OR IGNORE`; cache de chaves em memória carregado no boot.
+- **Consequências:** trocar chave no banco exige **restart**; chaves antigas continuam válidas; erro 401 com códigos `MISSING_API_KEY` / `INVALID_API_KEY`.
+
+### DEC-007 · CORS antes do auth (correção de bug real)
+- **Status:** aceito
+- **Contexto:** o preflight `OPTIONS` do browser retornava `401 MISSING_API_KEY`, quebrando chamadas da extensão/playground.
+- **Decisão:** middleware CORS antes do auth; `OPTIONS` responde **204** com headers; `Access-Control-Allow-Headers: x-api-key, content-type, idempotency-key, accept`.
+- **Consequências:** preflight nunca passa pela autenticação; origem ecoada (`Vary: Origin`).
+- **Arquivo:** `src/middleware/cors.ts`.
+
+### DEC-008 · Envelope de erro padronizado
+- **Status:** aceito
+- **Decisão:** todo erro responde `{ "error": { "code", "message", "details"? } }`.
+- **Consequências:** `AppError` centraliza status/código; JSON inválido vira `400 VALIDATION_ERROR`.
+
+### DEC-009 · Rate limit em memória
+- **Status:** aceito
+- **Decisão:** token bucket **por API key**, configurável por `RATE_LIMIT_PER_S` (60) e `RATE_LIMIT_BURST` (200); headers `RateLimit-Limit/Remaining/Reset`; em `429`, `Retry-After` e `details.retryAfter`.
+- **Consequências:** estado não persiste entre restarts e não é compartilhado entre instâncias (adequado ao uso local).
+
+### DEC-010 · Idempotência só nos validadores
+- **Status:** aceito
+- **Decisão:** `POST /cpf/validar` e `/cnpj/validar` aceitam `Idempotency-Key`; cache em memória por `apiKey|método|rota|chave`, TTL **24h**; só respostas de sucesso (200) são cacheadas.
+- **Consequências:** repetir a chamada devolve a mesma resposta; reiniciar a API limpa o cache.
+
+### DEC-011 · Telemetria NDJSON sem dados gerados
+- **Status:** aceito
+- **Decisão:** eventos em NDJSON no stdout: `request.completed`, `auth.failed`, `rate_limit.exceeded`; desligável com `TELEMETRY_DISABLED=1`.
+- **Privacidade:** `auth.failed` registra `reason` e `keyLength`, **nunca o valor da chave**; nenhum dado gerado é logado.
+- **Consequências:** logs são consumíveis por ferramentas de linha de comando; falha de telemetria nunca quebra a request.
+
+### DEC-012 · OpenAPI como fonte de docs
+- **Status:** aceito
+- **Decisão:** spec gerada com `swagger-jsdoc`, servida em `/openapi.json` e Swagger UI em `/docs`.
+- **Consequências:** manter anotações nas rotas em sincronia com o código.
+
+### DEC-013 · Extensão MV3 com injeção sob demanda
+- **Status:** aceito
+- **Decisão:** Manifest V3; permissões `activeTab`, `scripting`, `storage`; **sem** content script permanente e **sem** service worker — o popup orquestra e injeta `content.js` na aba ativa.
+- **Consequências:** menos privilégio e menos superfície; funciona só em páginas acessíveis pelo `activeTab`.
+
+### DEC-014 · Configuração local da extensão
+- **Status:** aceito
+- **Decisão:** `apiKey` e `baseUrl` em `chrome.storage.local` (padrão `http://localhost:3000/v1`), editáveis na página de opções.
+- **Consequências:** chave **nunca** é hardcoded no código da extensão.
+
+### DEC-015 · Preenchimento compatível com React/Vue
+- **Status:** aceito
+- **Decisão:** definir valor pelo **setter nativo** do protótipo (`HTMLInputElement`/`HTMLTextAreaElement`/`HTMLSelectElement`) e disparar `input`, `change` e `blur` (bubbling).
+- **Consequências:** frameworks enxergam a mudança; formulários controlados não sobrescrevem o valor.
+
+### DEC-016 · Classificação heurística de campos
+- **Status:** aceito
+- **Decisão:** classificar por regex sobre `type`, `name`, `id`, `placeholder`, `aria-label`, `autocomplete` e texto do `<label>`; ordem de regras do específico ao genérico; marcar elementos com `data-tiophill-ref`.
+- **Consequências:** sem IA/ML; fácil de auditar; falsos positivos/negativos possíveis (ver backlog).
+
+### DEC-017 · Ícone e assets do retrato
+- **Status:** aceito
+- **Decisão:** o retrato original fica na raiz como **`tiophilllogo.png`**; ícones da extensão (16/32/48/128) são derivados quadrados; o site usa derivado otimizado de 680px em `site/assets/tiophill-portrait.png`.
+- **Consequências:** original preservado no repo; derivados evitam servir 1,3 MB na landing.
+
+### DEC-018 · Página de demonstração
+- **Status:** aceito
+- **Decisão:** `demo/cadastro.html` com os mesmos campos que a extensão reconhece (nome, CPF, nascimento, e-mail, telefone, CEP, número, logradouro, complemento, bairro, cidade, UF).
+- **Consequências:** serve de teste manual da extensão; submit mostra o JSON coletado.
+
+### DEC-019 · README na raiz
+- **Status:** aceito
+- **Decisão:** README em **PT-BR**, cobrindo requisitos, instalação, env, auth, endpoints, rate limit, idempotência, docs, telemetria e extensão.
+- **Consequências:** README é o onboarding; `.spec` é o contexto profundo.
+
+### DEC-020 · Site com design system próprio, pixel-retrô, sem sidebar
+- **Status:** aceito
+- **Contexto:** a mini-site inicial tinha "cara de IA", sidebar e estética genérica.
+- **Decisão:** criar design system em `site/styles` (`tokens` → `base` → `components`); estética **pixel-retrô** (sombras duras sem blur, raio zero, fundo quadriculado, destaques amarelos); **sem sidebar**, com **nav horizontal fixa** e estrutura de **landing page**.
+- **Consequências:** o dashboard da extensão deve reutilizar esses estilos (ver DEC-024).
+
+### DEC-021 · Tipografia legível
+- **Status:** aceito
+- **Contexto:** Pixelify Sans em títulos grandes ficou ilegível.
+- **Decisão:** **Space Mono** (bold) para títulos e corpo; **Pixelify Sans** apenas em elementos decorativos (wordmark, ícones, números de passo, badge). Hero em `clamp()`; remover o eyebrow "▰ API v1…"; dar respiro entre "Dados de teste." e o destaque amarelo.
+- **Consequências:** legibilidade sem perder o tom retrô.
+
+### DEC-022 · Site estático, playground direto na API
+- **Status:** aceito
+- **Decisão:** site é HTML/CSS/JS estático; o playground faz `fetch` direto do navegador para `http://localhost:3000/v1` com `x-api-key` digitada.
+- **Consequências:** depende da API ligada e de CORS habilitado (DEC-007); não há backend próprio para o site.
+
+### DEC-023 · Git e publicação
+- **Status:** aceito
+- **Decisão:** repositório `https://github.com/dinhoSilwa/tiophill.git`, branch `main`, commits convencionais com `Co-Authored-By`.
+- **Consequências:** cada fase é commitada e enviada; site ainda **não** está hospedado (só no repo).
+
+### DEC-024 · Dashboard/histórico da extensão (proposta)
+- **Status:** proposto
+- **Decisão:** registrar cada preenchimento no fim do `runFill` como evento (`timestamp`, origem/URL, contagens e campos); persistir em `chrome.storage.local` (`tiophill.history`, FIFO ~500); criar `dashboard.html` em aba cheia, aberto por botão no popup, com KPIs, histórico por site, detalhe de campos, filtros/export e limpar; opção de **não** guardar valores.
+- **Alternativa considerada:** IndexedDB — escala melhor, mas mais código; adotar só se o histórico crescer.
+- **Status real:** aguardando aprovação para implementar. Spec em [../specs/extension-dashboard.md](../specs/extension-dashboard.md).
+
+### DEC-025 · `.spec` como segundo cérebro (SDD)
+- **Status:** aceito
+- **Decisão:** manter este diretório com contexto, decisões, specs, backlog e handoffs; fluxo **Spec → Drive → Develop**; registrar toda decisão relevante.
+- **Consequências:** ao iniciar uma sessão, ler README + handoff + spec da área; ao encerrar, atualizar decisões/backlog e escrever handoff.
