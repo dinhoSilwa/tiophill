@@ -1,0 +1,35 @@
+.spec/specs/api.md
+  s_648a10005cfa7d::t_a12676c2d460fb 191
+.spec/context/stack.md
+  s_648a10005cfa7d::t_8e05726f9fb8f0 101-102
+README.md
+  s_648a10005cfa7d::t_5b322ef181c674 45-46
+  s_648a10005cfa7d::t_f65b8a547a26fc 109
+tests/api.test.ts
+  s_648a10005cfa7d::t_7c0d57c5db8db7 216-229
+site/index.html
+  s_648a10005cfa7d::t_14750a948e91f9 348
+.env.example
+  s_648a10005cfa7d::t_8b583d77430309 15-16
+.spec/context/decisions.md
+  s_648a10005cfa7d::t_d7d44585426b45 142-147
+  s_648a10005cfa7d::t_c108a008da5590 55
+src/middleware/rateLimit.ts
+  s_648a10005cfa7d::t_c1e10855adaae9 20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b92791c830077b0c1e72eaa9e20eb98537ec68a5",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
