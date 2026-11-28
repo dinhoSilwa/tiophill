@@ -1,8 +1,6 @@
 services:
   api:
     image: ghcr.io/dinhosilwa/tiophill:latest
-    build:
-      context: .
     container_name: tiophill
     ports:
       - "3000:3000"
