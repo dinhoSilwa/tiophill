@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tiophill — Dados de teste. Sem complicação.</title>
+  <meta name="description" content="API de dados sintéticos brasileiros: CPF, CNPJ, pessoas e cartões para testes, com extensão do Chrome que preenche formulários." />
+  <link rel="icon" href="assets/tiophill-portrait.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#inicio" aria-label="tiophill — início">
+        <img class="brand__mark" src="assets/tiophill-portrait.png" alt="" width="38" height="38" />
+        <span>
+          <span class="brand__name">tiophill</span><br />
+          <span class="brand__tag">synthetic data toolkit</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">☰</button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#visao">Visão geral</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#playground">Playground</a>
+        <a href="#quickstart">Começar</a>
+        <a href="#extensao">Extensão</a>
+        <a href="#autenticacao">Autenticação</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <h1>Dados de teste.<br /><span class="hl">Sem complicação.</span></h1>
+            <p class="hero__lead">
+              Gere e valide dados sintéticos brasileiros com uma API simples.
+              CPF, CNPJ, pessoas e cartões para acelerar seus testes e desenvolvimento.
+            </p>
+            <div class="btn-row hero__cta">
+              <a class="btn btn--primary" href="#quickstart">Começar agora ↗</a>
+              <a class="btn btn--accent" href="#endpoints">Explorar endpoints</a>
+            </div>
+            <ul class="hero__facts" role="list">
+              <li>Dados 100% sintéticos</li>
+              <li>CPF · CNPJ · Pessoas · Cartões</li>
+              <li>OpenAPI + Swagger</li>
+            </ul>
+          </div>
+
+          <div class="portrait">
+            <div class="portrait__frame">
+              <img src="assets/tiophill-portrait.png" alt="Retrato pixel-art do mascote tiophill" width="340" height="255" />
+            </div>
+            <span class="portrait__badge">v1 · synthetic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVISO ============ -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="notice">
+          <span class="notice__ico" aria-hidden="true">◆</span>
+          <p>
+            <strong>Dados 100% sintéticos.</strong> Gerados por algoritmos de dígito verificador
+            (CPF/CNPJ) e Luhn (cartões). Não correspondem a pessoas, empresas ou cartões reais.
+            Use apenas em testes e desenvolvimento.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="visao">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">01 / O que tem aqui</p>
+            <h2 class="section__title">Uma caixa de ferramentas para testes</h2>
+          </div>
+          <p class="section__desc">Geração e validação em uma API compacta, com extensão para preencher formulários.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">#</span>
+            <h3>CPF válido</h3>
+            <p>Gera CPF sintético com estado de origem.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">%</span>
+            <h3>CNPJ válido</h3>
+            <p>Suporte a formato alfanumérico e legado, matriz ou filial.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">☺</span>
+            <h3>Pessoas completas</h3>
+            <p>Nome, documentos, nascimento, endereço e contatos coerentes.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">▭</span>
+            <h3>Cartões de teste</h3>
+            <p>Geração por bandeira com validação pelo algoritmo de Luhn.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">✓</span>
+            <h3>Validadores</h3>
+            <p>Validação de CPF e CNPJ por formato e dígitos verificadores.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">⌘</span>
+            <h3>Chrome extension</h3>
+            <p>Identifica campos de formulário e preenche com dados sintéticos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ENDPOINTS ============ -->
+    <section class="section" id="endpoints">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">02 / API reference</p>
+            <h2 class="section__title">Endpoints</h2>
+          </div>
+          <p class="section__desc">
+            Base URL: <code>http://localhost:3000/v1</code> · todas as rotas exigem o header
+            <code>x-api-key</code>.
+          </p>
+        </div>
+
+        <div class="endpoint-list">
+          <div class="endpoint">
+            <span class="endpoint__method">GET</span>
+            <span class="endpoint__path">/cpf</span>
+            <span class="endpoint__desc">Gera um CPF válido com estado de origem.</span>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint__method">GET</span>
+            <span class="endpoint__path">/cnpj</span>
+            <span class="endpoint__desc">Gera CNPJ válido. Parâmetros: <code>format=alpha|legacy</code> e <code>filial=true|false</code>.</span>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint__method">GET</span>
+            <span class="endpoint__path">/pessoas</span>
+            <span class="endpoint__desc">Gera pessoa sintética completa: nome, CPF, RG, endereço e contatos.</span>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint__method">GET</span>
+            <span class="endpoint__path">/cartao-credito</span>
+            <span class="endpoint__desc">Gera cartão por bandeira: <code>visa</code>, <code>mastercard</code>, <code>amex</code>, <code>elo</code> ou <code>hipercard</code>.</span>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint__method endpoint__method--post">POST</span>
+            <span class="endpoint__path">/cpf/validar</span>
+            <span class="endpoint__desc">Valida formato e dígito verificador de um CPF.</span>
+          </div>
+          <div class="endpoint">
+            <span class="endpoint__method endpoint__method--post">POST</span>
+            <span class="endpoint__path">/cnpj/validar</span>
+            <span class="endpoint__desc">Valida CNPJ alfanumérico ou legado.</span>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--s-6)">
+          <div class="code">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>REQUEST · CURL</span>
+              <button class="code__copy" data-copy="#sampleCurl">Copiar</button>
+            </div>
+            <pre id="sampleCurl"><span class="k">curl</span> -H <span class="s">"x-api-key: dev-key-123"</span> \
+  http://localhost:3000/v1/cpf</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAYGROUND ============ -->
+    <section class="section section--dark" id="playground">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">03 / Interactive</p>
+            <h2 class="section__title">API playground</h2>
+          </div>
+          <p class="section__desc">Conecte à sua instância local para executar uma chamada real.</p>
+        </div>
+
+        <div class="playground">
+          <form class="playground__form" id="pgForm">
+            <div class="field">
+              <label for="pgBaseUrl">Base URL</label>
+              <input id="pgBaseUrl" type="url" value="http://localhost:3000/v1" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="pgApiKey">API key</label>
+              <input id="pgApiKey" type="text" value="dev-key-123" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="pgEndpoint">Endpoint</label>
+              <select id="pgEndpoint">
+                <option value="/cpf">GET /cpf</option>
+                <option value="/cnpj">GET /cnpj</option>
+                <option value="/pessoas">GET /pessoas</option>
+                <option value="/cartao-credito?bandeira=visa">GET /cartao-credito</option>
+              </select>
+            </div>
+            <button class="btn btn--accent" type="submit" id="pgRun">▶ Executar request</button>
+          </form>
+
+          <div class="playground__out">
+            <div class="code__bar">
+              <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>RESPONSE</span>
+            </div>
+            <pre id="pgOut" aria-live="polite">A resposta da API aparecerá aqui.</pre>
+            <div class="playground__status" id="pgStatus" data-state="idle">AGUARDANDO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICKSTART ============ -->
+    <section class="section" id="quickstart">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">04 / Quick start</p>
+            <h2 class="section__title">Comece em poucos passos</h2>
+          </div>
+          <p class="section__desc">Requisitos: Bun 1.3+ e Chrome ou Edge para a extensão.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div>
+              <h3>Instale dependências</h3>
+              <p>Clone o projeto e instale os pacotes com Bun.</p>
+              <div class="code">
+                <div class="code__bar">
+                  <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>SHELL</span>
+                  <button class="code__copy" data-copy="#s1">Copiar</button>
+                </div>
+                <pre id="s1">bun install
+cp .env.example .env</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div>
+              <h3>Prepare o banco</h3>
+              <p>Crie o banco SQLite e semeie a chave de desenvolvimento.</p>
+              <div class="code">
+                <div class="code__bar">
+                  <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>SHELL</span>
+                  <button class="code__copy" data-copy="#s2">Copiar</button>
+                </div>
+                <pre id="s2">bun run seed</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div>
+              <h3>Inicie a API</h3>
+              <p>Suba o servidor em modo watch e abra a documentação.</p>
+              <div class="code">
+                <div class="code__bar">
+                  <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>SHELL</span>
+                  <button class="code__copy" data-copy="#s3">Copiar</button>
+                </div>
+                <pre id="s3">bun run dev   <span class="c"># http://localhost:3000/docs</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AUTENTICAÇÃO ============ -->
+    <section class="section" id="autenticacao">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">05 / Security</p>
+            <h2 class="section__title">Autenticação</h2>
+          </div>
+          <p class="section__desc">Todas as rotas <code>/v1</code> exigem o header <code>x-api-key</code>.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Chave de desenvolvimento</h3>
+            <p>A chave <code>dev-key-123</code> é semeada automaticamente por <code>SEED_API_KEY</code> no boot e armazenada em <code>data/app.db</code>, na tabela <code>api_keys</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Chave própria</h3>
+            <p>Defina <code>SEED_API_KEY=minha-chave-secreta</code> antes de iniciar. A variável insere a chave se ela ainda não existir; chaves antigas permanecem válidas.</p>
+            <div class="code">
+              <div class="code__bar">
+                <span class="code__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>EXAMPLE · ENV</span>
+                <button class="code__copy" data-copy="#authEnv">Copiar</button>
+              </div>
+              <pre id="authEnv">SEED_API_KEY=minha-chave-secreta bun run dev</pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIMITES ============ -->
+    <section class="section" id="limites">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">06 / Traffic control</p>
+            <h2 class="section__title">Rate limit &amp; idempotência</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">⌛</span>
+            <h3>Token bucket</h3>
+            <p>Limitador em memória por API key, 60 tokens/s e burst de 200. Headers <code>RateLimit-Limit</code>, <code>-Remaining</code> e <code>-Reset</code>; em <code>429</code>, inclui <code>Retry-After</code>.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">↺</span>
+            <h3>Idempotência</h3>
+            <p>Rotas <code>POST /validar</code> aceitam o header <code>Idempotency-Key</code>. A resposta fica em cache por 24 horas por chave e rota.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__ico" aria-hidden="true">▤</span>
+            <h3>Telemetria</h3>
+            <p>Eventos NDJSON no stdout: <code>request.completed</code>, <code>auth.failed</code> e <code>rate_limit.exceeded</code>. Desative com <code>TELEMETRY_DISABLED=1</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXTENSÃO ============ -->
+    <section class="section" id="extensao">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">07 / Chrome extension</p>
+            <h2 class="section__title">Preencha formulários em segundos</h2>
+          </div>
+          <p class="section__desc">Extensão Manifest V3 para Chrome e Edge.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Instalação manual</h3>
+            <p>Abra <code>chrome://extensions</code>, ative o <strong>Modo do desenvolvedor</strong> e selecione “Carregar sem compactação”. Escolha a pasta <code>extension/</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Configuração</h3>
+            <p>No popup da extensão, informe a API key e a URL <code>http://localhost:3000/v1</code>. A chave é salva localmente em <code>chrome.storage.local</code>, nunca hardcoded.</p>
+          </article>
+          <article class="card" style="grid-column: 1 / -1">
+            <h3>Campos identificados</h3>
+            <p>CPF, nome completo/primeiro/sobrenome, e-mail, telefone, data de nascimento, CEP, logradouro, número, complemento, bairro, cidade e UF.</p>
+            <p>A extensão busca uma pessoa coerente em <code>/pessoas</code> e preenche via setter nativo + eventos <code>input</code>/<code>change</code>, compatível com React e Vue.</p>
+            <a class="btn btn--ghost" href="../demo/cadastro.html">Abrir formulário de demonstração ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ USO RESPONSÁVEL / CTA ============ -->
+    <section class="section" id="seguranca">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">08 / Responsible use</p>
+            <h2 class="section__title">Uso responsável</h2>
+          </div>
+        </div>
+        <div class="notice">
+          <span class="notice__ico" aria-hidden="true">◇</span>
+          <p>
+            Use apenas em testes e desenvolvimento. Os dados são sintéticos e não representam
+            pessoas, empresas ou cartões reais. Não utilize a ferramenta para se passar por outra
+            pessoa, burlar verificações de identidade ou qualquer finalidade fraudulenta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta">
+      <div class="container">
+        <h2>Pronto para testar?</h2>
+        <p class="measure">Suba a API localmente e comece a gerar dados sintéticos em menos de um minuto.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#quickstart">Começar agora ↗</a>
+          <a class="btn btn--ghost" href="http://localhost:3000/docs" target="_blank" rel="noopener">Swagger UI ↗</a>
+          <a class="btn btn--ghost" href="http://localhost:3000/openapi.json" target="_blank" rel="noopener">OpenAPI JSON ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__brand">
+        <img src="assets/tiophill-portrait.png" alt="" width="34" height="34" />
+        <strong>tiophill</strong>
+      </div>
+      <nav class="site-footer__links" aria-label="Links do rodapé">
+        <a href="https://github.com/dinhoSilwa/tiophill" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="http://localhost:3000/docs" target="_blank" rel="noopener">Swagger UI ↗</a>
+        <a href="http://localhost:3000/openapi.json" target="_blank" rel="noopener">OpenAPI JSON ↗</a>
+        <a href="../demo/cadastro.html">Demo</a>
+      </nav>
+      <p class="site-footer__note">© tiophill · synthetic data toolkit — built for testing, not for real identities.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ----- Nav mobile ----- */
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('mainNav');
+    navToggle.addEventListener('click', () => {
+      const open = mainNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(open));
+    });
+    mainNav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        mainNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    /* ----- Scrollspy ----- */
+    const navLinks = [...mainNav.querySelectorAll('a')];
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = '#' + entry.target.id;
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach((s) => spy.observe(s));
+
+    /* ----- Copiar código ----- */
+    document.querySelectorAll('.code__copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = document.querySelector(btn.dataset.copy);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.innerText);
+          const prev = btn.textContent;
+          btn.textContent = 'Copiado ✓';
+          setTimeout(() => (btn.textContent = prev), 1400);
+        } catch {
+          btn.textContent = 'Falhou';
+          setTimeout(() => (btn.textContent = 'Copiar'), 1400);
+        }
+      });
+    });
+
+    /* ----- Playground ----- */
+    const pgForm = document.getElementById('pgForm');
+    const pgOut = document.getElementById('pgOut');
+    const pgStatus = document.getElementById('pgStatus');
+
+    pgForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const base = document.getElementById('pgBaseUrl').value.replace(/\/+$/, '');
+      const key = document.getElementById('pgApiKey').value.trim();
+      const path = document.getElementById('pgEndpoint').value;
+
+      pgOut.textContent = 'Executando…';
+      pgStatus.textContent = 'CARREGANDO...';
+      pgStatus.dataset.state = 'idle';
+
+      try {
+        const res = await fetch(base + path, { headers: { 'x-api-key': key } });
+        const body = await res.json().catch(() => null);
+        pgOut.textContent = JSON.stringify(body ?? '(sem corpo JSON)', null, 2);
+        pgStatus.textContent = `${res.status} ${res.statusText || ''}`.trim();
+        pgStatus.dataset.state = res.ok ? 'ok' : 'err';
+      } catch (err) {
+        pgOut.textContent =
+          'Não foi possível conectar.\n\n' +
+          'Verifique se a API está rodando em ' + base + '\n' +
+          'e se o CORS está habilitado.\n\n' +
+          String(err);
+        pgStatus.textContent = 'ERRO DE REDE';
+        pgStatus.dataset.state = 'err';
+      }
+    });
+  </script>
+</body>
+</html>

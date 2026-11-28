@@ -1,0 +1,80 @@
+/* ============================================================
+   tiophill — Design System · 1/3 TOKENS
+   Direção: pixel-retrô (cartucho / manual arcade)
+   Paleta 8-bit + azul do retrato. Sombras duras, zero blur.
+   ============================================================ */
+
+:root {
+  /* ---------- Cor ---------- */
+  --ink: #14131a;
+  --ink-soft: #4a4852;
+  --paper: #f3edde;
+  --paper-2: #ece3cf;
+  --paper-3: #e2d6bb;
+  --line: #14131a;
+
+  --blue: #2f6bff;
+  --blue-strong: #1f4fd6;
+  --yellow: #ffd23f;
+  --red: #ff5a5a;
+  --green: #3ad07f;
+  --purple: #9b6bff;
+
+  /* código */
+  --code-bg: #14131a;
+  --code-ink: #e8e4d8;
+  --code-panel: #23212b;
+  --code-border: #3b3846;
+  --code-dim: #b9b4c6;
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Pixelify Sans", "Press Start 2P", ui-monospace, monospace;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-0: 12px;
+  --fs-1: 13.5px;
+  --fs-2: 15px;
+  --fs-3: 18px;
+  --fs-4: 24px;
+  --fs-5: 32px;
+  --fs-6: clamp(38px, 5.5vw, 60px);
+  --fs-7: clamp(52px, 10vw, 104px);
+
+  --lh-tight: 1.06;
+  --lh-body: 1.65;
+  --tracking-label: .16em;
+
+  /* ---------- Espaço (base 4) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+  --s-9: 104px;
+
+  /* ---------- Layout ---------- */
+  --content-max: 1120px;
+  --header-h: 64px;
+  --measure: 66ch;
+
+  /* ---------- Borda / sombra dura ---------- */
+  --border: 2px solid var(--ink);
+  --border-thin: 1px solid rgba(20, 19, 26, .28);
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-hard-sm: 4px 4px 0 var(--ink);
+  --shadow-blue: 6px 6px 0 var(--blue-strong);
+
+  /* ---------- Raio (pixel = zero) ---------- */
+  --radius: 0px;
+
+  /* ---------- Movimento ---------- */
+  --dur: .12s;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* ---------- Z ---------- */
+  --z-header: 30;
+}
