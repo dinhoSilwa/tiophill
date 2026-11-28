@@ -42,3 +42,4 @@
 | — | `.spec` (contexto, decisões, specs, backlog, handoffs) | 2026-11-28 |
 | — | Rate limit default 10 req/s + burst 30 (DEC-026) | 2026-11-28 |
 | — | SPEC-005: Docker, CI/GHCR, `/health`, seed `tk_`, CORS allowlist | 2026-11-28 |
+| — | Deploy no Dokploy estabilizado com named volume `tiophill-data` (DEC-030) | 2026-11-28 |

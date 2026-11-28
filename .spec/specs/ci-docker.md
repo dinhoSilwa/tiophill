@@ -61,7 +61,7 @@ Serviço `api`:
 - Imagem: `ghcr.io/SEU_USUARIO/tiophill:latest`.
 - `container_name: tiophill`.
 - Porta `3000:3000`.
-- Volume `./data-db:/app/data-db` (read-write, obrigatório para WAL).
+- Volume nomeado `tiophill-data:/app/data-db` (read-write, obrigatório para WAL), declarado em `volumes:` com `name: tiophill-data` (DEC-030).
 - Env: `NODE_ENV=production`, `PORT=3000`, `DB_PATH=/app/data-db/app.db`, `TIOPHILL_DATA_DIR=/app/data`.
   - `SEED_API_KEY` comentada.
   - `RATE_LIMIT_PER_S`, `RATE_LIMIT_BURST`, `TELEMETRY_DISABLED` comentadas.
@@ -182,7 +182,7 @@ Conteúdo obrigatório:
 3. **Owner da imagem — resolvido:** `ghcr.io/dinhosilwa/tiophill` (minúsculo, conforme GHCR).
 4. **`${{ github.repository }}` — resolvido:** o release calcula `${GITHUB_REPOSITORY,,}` antes do metadata para garantir minúsculas.
 5. **Healthcheck — resolvido:** `GET /health` entregue junto.
-6. **Validação Docker — resolvido:** `docker build` concluído e container executado com `--read-only`, `--tmpfs /tmp`, `no-new-privileges`, `cap_drop ALL` e volume nomeado; `/health` 200, chave `tk_` persistiu após restart e o healthcheck ficou `healthy`.
+6. **Validação Docker — resolvido:** `docker build` concluído e container executado com `--read-only`, `--tmpfs /tmp`, `no-new-privileges`, `cap_drop ALL` e volume nomeado; `/health` 200, chave `tk_` persistiu após restart e o healthcheck ficou `healthy`. Em 2026-11-28 o deploy no Dokploy revelou que o bind mount `./data-db` nasce `root:root` e quebra o uid 1000 sob `read_only` (`SQLITE_CANTOPEN`); corrigido trocando para o named volume `tiophill-data` (DEC-030).
 7. **Origem não listada — definido:** `403 CORS_FORBIDDEN` com o envelope de erro padrão.
 8. **`.dockerignore` com `*.md`:** README fora da imagem (conforme especificado); não afeta runtime.
 

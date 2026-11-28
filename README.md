@@ -144,14 +144,14 @@ docker compose up -d
 docker logs tiophill | grep api_key.generated
 ```
 
-A chave `tk_…` é exibida **uma única vez**; o banco fica em `./data-db` e sobrevive a restarts. Para definir a chave você mesmo, descomente `SEED_API_KEY` no `docker-compose.yml`.
+A chave `tk_…` é exibida **uma única vez**; o banco fica no volume nomeado `tiophill-data` e sobrevive a restarts e redeploys. Para definir a chave você mesmo, descomente `SEED_API_KEY` no `docker-compose.yml`.
 
 ### Alternativa: docker run
 
 ```bash
 docker run -d --name tiophill \
   -p 3000:3000 \
-  -v "$PWD/data-db:/app/data-db" \
+  -v tiophill-data:/app/data-db \
   --read-only --tmpfs /tmp \
   --security-opt no-new-privileges:true \
   --cap-drop ALL \
@@ -169,6 +169,26 @@ docker run -d --name tiophill \
 | `RATE_LIMIT_BURST` | `30` | Burst do bucket |
 
 Para usar a extensão com o container, aponte a URL do backend para `http://localhost:3000/v1` e, se `CORS_ORIGINS` estiver definido, inclua a origem `chrome-extension://<ID>`.
+
+### Persistência e backup
+
+O banco SQLite fica no volume nomeado `tiophill-data` (não em uma pasta do host), então sobrevive a restarts e redeploys sem exigir ajuste de permissões.
+
+```bash
+docker volume inspect tiophill-data
+
+# backup
+docker run --rm -v tiophill-data:/data -v "$PWD:/backup" busybox \
+  tar czf /backup/tiophill-data.tgz -C /data .
+```
+
+### Solução de problemas: `SQLITE_CANTOPEN`
+
+Em hosts orquestrados (ex.: Dokploy), um **bind mount** como `./data-db` é criado como `root:root`. Como o container roda como `bun` (uid 1000) com `read_only: true`, ele não consegue criar o banco e entra em crash loop (`unable to open database file`). Por isso o padrão aqui é o **named volume** `tiophill-data`, cujo ownership é herdado da imagem (`bun:bun`).
+
+Se você optar por bind mount mesmo assim, ajuste o dono antes de subir: `chown -R 1000:1000 ./data-db`.
+
+No Dokploy: atualize o compose no repositório, faça o redeploy e deixe o campo **Volumes / Mounts** vazio — o volume é declarado no próprio compose. Confirme com `docker logs tiophill` (sem `SQLITE_CANTOPEN`) e `curl -fsS http://localhost:3000/health`.
 
 ## Extensão do Chrome
 

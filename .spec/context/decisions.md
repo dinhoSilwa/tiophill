@@ -162,3 +162,9 @@
 - **Status:** aceito
 - **Decisão:** empacotar em `oven/bun:1.3-slim` (build com `bun install --frozen-lockfile` + `bun run build`; runtime com `dist/`, `node_modules/` e os JSONs de `data/`); container endurecido (`read_only`, `tmpfs /tmp`, `no-new-privileges`, `cap_drop ALL`, memória 512M) e volume `./data-db` para o SQLite/WAL. CI em push/PR (`typecheck`, `test`, `build`); release em tags `v*` publica no GHCR com tags semver + `latest` e cache GHA.
 - **Consequências:** imagem em `ghcr.io/dinhosilwa/tiophill` (minúsculo); o release normaliza `GITHUB_REPOSITORY` para minúsculas. Build e execução validados localmente (read-only, volume persistente, `/health`, healthcheck `healthy`). **Arquivos:** `Dockerfile`, `.dockerignore`, `docker-compose.yml`, `.github/workflows/ci.yml`, `.github/workflows/release.yml`, README.
+
+### DEC-030 · Named volume para o estado gravável (`tiophill-data`)
+- **Status:** aceito · **Complementa:** DEC-029
+- **Contexto:** com bind mount `./data-db:/app/data-db`, o Dokploy materializa o diretório em `/etc/dokploy/compose/.../code/data-db` como `root:root`; o container roda como `bun` (uid 1000) com `read_only: true` e falha com `SQLITE_CANTOPEN` (errno 14) em crash loop. Exigir `chown` manual em cada host é fricção inaceitável.
+- **Decisão:** usar o **named volume** `tiophill-data:/app/data-db` (declarado no compose com `name: tiophill-data`) em vez de bind mount. Docker inicializa o volume copiando conteúdo e ownership de `/app/data-db` da imagem, que já é `bun:bun` (Dockerfile). Sem `chown`, portável entre laptop, Dokploy e CI; o campo "Volumes / Mounts" da UI do Dokploy fica vazio.
+- **Consequências:** o banco não fica visível numa pasta do host — backup/inspeção por `docker volume inspect` e `docker run --rm -v tiophill-data:/data ... tar`. Bind mount continua possível, mas exige `chown -R 1000:1000`. **Arquivos:** `docker-compose.yml`, `README.md`.
