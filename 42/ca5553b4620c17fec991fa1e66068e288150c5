@@ -1,0 +1,39 @@
+.spec/handoffs/2026-11-28-contexto-inicial.md
+  s_648a10005cfa7d::t_914580a4a17460 1-84
+.spec/context/glossary.md
+  s_648a10005cfa7d::t_52e4d4698804e0 1-49
+.spec/backlog/backlog.md
+  s_648a10005cfa7d::t_0fbc71f2d57665 1-39
+.spec/README.md
+  s_648a10005cfa7d::t_66fb8e96d94a6e 1-65
+.spec/specs/site.md
+  s_648a10005cfa7d::t_0a96e632a4f519 1-87
+.spec/context/decisions.md
+  s_648a10005cfa7d::t_41617c027383f1 1-141
+.spec/context/stack.md
+  s_648a10005cfa7d::t_ac413b78664a4f 1-137
+.spec/specs/api.md
+  s_648a10005cfa7d::t_80f328c4a8bf0f 1-227
+.spec/context/overview.md
+  s_648a10005cfa7d::t_bb4ffe384bb9c9 1-62
+.spec/specs/extension.md
+  s_648a10005cfa7d::t_b2dc5396c942a5 1-143
+.spec/specs/extension-dashboard.md
+  s_648a10005cfa7d::t_14146903c07ce9 1-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "42ca5553b4620c17fec991fa1e66068e288150c5",
+  "prompts": {},
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
