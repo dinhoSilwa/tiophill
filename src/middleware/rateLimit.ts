@@ -17,8 +17,8 @@ export interface RateLimitConfig {
  * RATE_LIMIT_PER_S / RATE_LIMIT_BURST.
  */
 export function rateLimit(config: RateLimitConfig = {}): RequestHandler {
-  const perSecond = config.perSecond ?? Number(process.env.RATE_LIMIT_PER_S ?? 60);
-  const burst = config.burst ?? Number(process.env.RATE_LIMIT_BURST ?? 200);
+  const perSecond = config.perSecond ?? Number(process.env.RATE_LIMIT_PER_S ?? 10);
+  const burst = config.burst ?? Number(process.env.RATE_LIMIT_BURST ?? 30);
   const buckets = new Map<string, Bucket>();
 
   return (req, res, next) => {

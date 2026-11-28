@@ -188,7 +188,7 @@ Body: `{ "cnpj": "12.ABC.345/01DE-35" }`.
 
 ## Rate limit
 
-- Token bucket em memória, por chave. `RateLimit-Limit` = `RATE_LIMIT_PER_S` (60); burst = `RATE_LIMIT_BURST` (200).
+- Token bucket em memória, por chave. `RateLimit-Limit` = `RATE_LIMIT_PER_S` (10); burst = `RATE_LIMIT_BURST` (30) — ver DEC-026.
 - Headers em toda resposta autenticada: `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`.
 - `429`: inclui `Retry-After` (segundos) e `details.retryAfter`.
 

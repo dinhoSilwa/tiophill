@@ -98,8 +98,8 @@ CREATE TABLE IF NOT EXISTS api_keys (
 | `PORT` | `3000` | Porta HTTP |
 | `DB_PATH` | `data/app.db` | SQLite (WAL); `:memory:` para efêmero |
 | `SEED_API_KEY` | `dev-key-123` | Chave semeada no boot |
-| `RATE_LIMIT_PER_S` | `60` | Tokens/s por chave |
-| `RATE_LIMIT_BURST` | `200` | Burst do bucket |
+| `RATE_LIMIT_PER_S` | `10` | Tokens/s por chave |
+| `RATE_LIMIT_BURST` | `30` | Burst do bucket |
 | `TIOPHILL_DATA_DIR` | `data` | Diretório dos JSONs |
 | `TELEMETRY_DISABLED` | *(desligado)* | `1` desliga NDJSON |
 

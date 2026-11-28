@@ -42,8 +42,8 @@ O projeto segue 12-factor: tudo vem de variáveis de ambiente. Copy `.env.exampl
 | `PORT` | `3000` | Porta do servidor HTTP |
 | `DB_PATH` | `data/app.db` | Caminho do SQLite (WAL). Use `:memory:` para efêmero |
 | `SEED_API_KEY` | `dev-key-123` | Chave semeada no boot |
-| `RATE_LIMIT_PER_S` | `60` | Tokens por segundo (por chave) |
-| `RATE_LIMIT_BURST` | `200` | Burst do token bucket |
+| `RATE_LIMIT_PER_S` | `10` | Tokens por segundo (por chave) |
+| `RATE_LIMIT_BURST` | `30` | Burst do token bucket |
 | `TIOPHILL_DATA_DIR` | `data` | Diretório dos JSONs (nomes/cidades/bins) |
 | `TELEMETRY_DISABLED` | *(desligado)* | `1` desliga a telemetria NDJSON |
 
@@ -106,7 +106,7 @@ curl -X POST -H "x-api-key: $KEY" -H "content-type: application/json" \
 
 ## Rate limit
 
-Token bucket em memória, por API key. Configurável por `RATE_LIMIT_PER_S` / `RATE_LIMIT_BURST`. Respostas incluem `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`; em `429` inclui `Retry-After`.
+Token bucket em memória, por API key. Padrão de 10 tokens/s com burst de 30, configurável por `RATE_LIMIT_PER_S` / `RATE_LIMIT_BURST`. Respostas incluem `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`; em `429` inclui `Retry-After`.
 
 ## Idempotência
 

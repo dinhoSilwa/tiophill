@@ -213,4 +213,18 @@ describe('Rate limiting', () => {
       tight.close();
     }
   });
+
+  it('aplica os defaults de 10/s com burst 30', async () => {
+    const def = createApp({ dbPath: ':memory:' });
+    try {
+      let limited = 0;
+      for (let i = 0; i < 60; i += 1) {
+        const res = await request(def.app).get('/v1/cpf').set('x-api-key', DEV_KEY);
+        if (res.status === 429) limited += 1;
+      }
+      expect(limited).toBeGreaterThan(0);
+    } finally {
+      def.close();
+    }
+  });
 });

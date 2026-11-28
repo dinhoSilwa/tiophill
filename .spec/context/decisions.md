@@ -52,7 +52,7 @@
 - **Consequências:** `AppError` centraliza status/código; JSON inválido vira `400 VALIDATION_ERROR`.
 
 ### DEC-009 · Rate limit em memória
-- **Status:** aceito
+- **Status:** substituída por DEC-026 (apenas os defaults; mecanismo mantido)
 - **Decisão:** token bucket **por API key**, configurável por `RATE_LIMIT_PER_S` (60) e `RATE_LIMIT_BURST` (200); headers `RateLimit-Limit/Remaining/Reset`; em `429`, `Retry-After` e `details.retryAfter`.
 - **Consequências:** estado não persiste entre restarts e não é compartilhado entre instâncias (adequado ao uso local).
 
@@ -139,3 +139,9 @@
 - **Status:** aceito
 - **Decisão:** manter este diretório com contexto, decisões, specs, backlog e handoffs; fluxo **Spec → Drive → Develop**; registrar toda decisão relevante.
 - **Consequências:** ao iniciar uma sessão, ler README + handoff + spec da área; ao encerrar, atualizar decisões/backlog e escrever handoff.
+
+### DEC-026 · Defaults de rate limit: 10/s e burst 30
+- **Status:** aceito · **Substitui:** DEC-009 (apenas os defaults; mecanismo mantido)
+- **Contexto:** com 60/s e burst 200 o limite não disparava em uso normal (~6 req/s), parecendo quebrado. O mecanismo foi verificado: com 2/s e burst 3 a 4ª request vira 429; 400 requests em 166 ms geram 205×200 e 195×429.
+- **Decisão:** mudar os defaults para `RATE_LIMIT_PER_S=10` e `RATE_LIMIT_BURST=30`, mantendo tudo configurável por env.
+- **Consequências:** loops e rajadas recebem 429 rapidamente; uso humano e a extensão (1 request por preenchimento) não são afetados. README, `.env.example`, site, specs e teste de defaults atualizados.
