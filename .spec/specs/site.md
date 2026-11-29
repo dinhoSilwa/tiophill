@@ -14,6 +14,7 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | `#inicio` | Hero: título, subtítulo, CTAs, fatos e retrato emoldurado |
 | aviso | Faixa "Dados 100% sintéticos" |
 | `#visao` | 6 features (CPF, CNPJ, pessoas, cartões, validadores, extensão) |
+| `#como-funciona` | Demo interativo: formulário vazio → clique em preencher → preenchido, campo a campo |
 | `#endpoints` | 6 rotas + exemplo `curl` copiável (sem créditos) |
 | `#playground` | Execução real de GET na API local |
 | `#quickstart` | 3 passos (install, seed, dev) |
@@ -24,7 +25,18 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | CTA final | "Pronto para testar?" + links Swagger/OpenAPI |
 | Rodapé | Marca, GitHub, docs e demo |
 
-A navegação é **horizontal e fixa** no topo (`site-header`). Não há sidebar (DEC-020). O último item do menu é um link externo **GitHub ↗** para o repositório (`target="_blank" rel="noopener"`), com borda/sombra dura para se destacar. O scrollspy só considera âncoras internas (`a[href^="#"]`), então o link externo não quebra a inicialização do script.
+A navegação é **horizontal e fixa** no topo (`site-header`). Não há sidebar (DEC-020). Itens do menu: Visão geral, Endpoints, Playground, Começar, Extensão, Autenticação (a seção “Como funciona” existe na página, mas não está no menu). O último item é um link externo **GitHub ↗** para o repositório (`target="_blank" rel="noopener"`), com borda/sombra dura para se destacar. O scrollspy só considera âncoras internas (`a[href^="#"]`), então o link externo não quebra a inicialização do script.
+
+As seções são numeradas por `label` (`01 / …` a `09 / …`); "Como funciona" ocupa `02`, deslocando as seguintes.
+
+## Demo interativo (`#como-funciona`)
+
+Mostra o preenchimento de um formulário de exemplo em três etapas visuais (`demo__step`): **1) Formulário vazio**, **2) Clique em preencher**, **3) Preenchido**. Um mock de janela (`mock`) exibe campos reais somente-leitura (nome, CPF, e-mail, telefone, nascimento, cidade/UF) e roda a animação em JS inline (`#demoFill` → `runDemo`):
+
+- Ao clicar em **Preencher**, cada campo é preenchido char a char com dados sintéticos fixos (persona de exemplo); o campo ativo ganha `is-filling` (amarelo) e, ao terminar, `is-filled` (verde + `✓` no label).
+- Etapas ativas/feitas são sinalizadas com `is-active` (amarelo) e `is-done` (chip verde); o footer mostra o status (`aguardando` → `preenchendo…` → `✓ 6/6 campos preenchidos`).
+- **Limpar** (`#demoReset`) zera os campos e volta à etapa 1. O botão muda para **↻ Preencher de novo** ao concluir.
+- Respeita `prefers-reduced-motion` (preenche sem digitação). Sem requisição à API — é 100% local.
 
 ## Design system
 
@@ -32,7 +44,7 @@ Camadas carregadas em ordem:
 
 1. `tokens.css` — variáveis (cor, tipografia, espaço, sombras, z-index).
 2. `base.css` — reset, fundo quadriculado, tipografia base, utilitários, acessibilidade.
-3. `components.css` — header, botões, hero, seções, endpoints, código, playground, passos, cards, footer, responsivo.
+3. `components.css` — header, botões, hero, seções, endpoints, código, playground, passos, demo interativo (`demo`/`mock`), cards, footer, responsivo.
 
 ### Tokens principais
 
@@ -62,7 +74,7 @@ Formulário com **Base URL** (padrão `http://localhost:3000/v1`), **API key** (
 
 - Skip link, `:focus-visible` visível, landmarks (`header/nav/main/footer`), `aria-expanded` no menu.
 - Scrollspy marca a seção ativa; botões de copiar código.
-- Breakpoints: 960px (hero em coluna, features 2 col), 720px (menu hambúrguer, listas em coluna), 520px (botões full-width, step compacto).
+- Breakpoints: 960px (hero em coluna, features 2 col), 720px (menu hambúrguer, listas em coluna, etapas do demo em coluna), 520px (botões full-width, step compacto, formulário do demo em coluna única).
 - Hero mobile com `clamp(24px, 8vw, 38px)` para não estourar em 320px.
 
 ## Assets
@@ -73,7 +85,8 @@ Formulário com **Base URL** (padrão `http://localhost:3000/v1`), **API key** (
 ## Critérios de aceite
 
 - [x] CSS balanceado e HTML balanceado.
-- [x] JS inline sem erro de sintaxe (nav, scrollspy, copiar, playground).
+- [x] JS inline sem erro de sintaxe (nav, scrollspy, copiar, playground, demo interativo).
+- [x] Demo interativo validado por screenshot (Chrome headless/CDP): estado vazio e preenchido (`6/6`), steps e checks corretos.
 - [x] Todos os assets respondem 200 quando servidos estaticamente.
 - [x] Desktop 1440px e mobile 500px validados por screenshot (Chrome headless).
 - [x] Hero legível (Space Mono) e eyebrow removido.

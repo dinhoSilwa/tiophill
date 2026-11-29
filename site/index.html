@@ -133,12 +133,79 @@
       </div>
     </section>
 
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="label">02 / Como funciona</p>
+            <h2 class="section__title">Do formulário vazio ao preenchido</h2>
+          </div>
+          <p class="section__desc">Clique em “Preencher” e veja a extensão completar os campos com dados sintéticos, um a um.</p>
+        </div>
+
+        <div class="demo">
+          <ol class="demo__steps" aria-label="Etapas do preenchimento">
+            <li class="demo__step is-active" data-step="1"><span aria-hidden="true">1</span> Formulário vazio</li>
+            <li class="demo__step" data-step="2"><span aria-hidden="true">2</span> Clique em preencher</li>
+            <li class="demo__step" data-step="3"><span aria-hidden="true">3</span> Preenchido</li>
+          </ol>
+
+          <div class="mock">
+            <div class="mock__bar">
+              <span class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="mock__url">localhost/cadastro.html</span>
+              <span class="mock__ext" aria-hidden="true">tiophill</span>
+            </div>
+
+            <form class="mock__form" id="demoForm" autocomplete="off" aria-label="Formulário de exemplo">
+              <div class="mock__field mock__field--full">
+                <label for="demoNome">Nome completo</label>
+                <input id="demoNome" type="text" data-fill="nome" placeholder="—" readonly />
+              </div>
+              <div class="mock__field">
+                <label for="demoCpf">CPF</label>
+                <input id="demoCpf" type="text" data-fill="cpf" placeholder="—" readonly />
+              </div>
+              <div class="mock__field">
+                <label for="demoEmail">E-mail</label>
+                <input id="demoEmail" type="email" data-fill="email" placeholder="—" readonly />
+              </div>
+              <div class="mock__field">
+                <label for="demoTelefone">Telefone</label>
+                <input id="demoTelefone" type="text" data-fill="telefone" placeholder="—" readonly />
+              </div>
+              <div class="mock__field">
+                <label for="demoNascimento">Nascimento</label>
+                <input id="demoNascimento" type="text" data-fill="nascimento" placeholder="—" readonly />
+              </div>
+              <div class="mock__field mock__field--full">
+                <label for="demoCidade">Cidade / UF</label>
+                <input id="demoCidade" type="text" data-fill="cidade" placeholder="—" readonly />
+              </div>
+            </form>
+
+            <div class="mock__foot">
+              <span class="mock__note">dados 100% sintéticos</span>
+              <span class="mock__status" id="demoStatus" data-state="idle" aria-live="polite">aguardando</span>
+            </div>
+          </div>
+
+          <div class="demo__actions">
+            <button class="btn btn--accent" id="demoFill" type="button">▶ Preencher formulário</button>
+            <button class="btn btn--ghost" id="demoReset" type="button">↺ Limpar</button>
+            <span class="demo__hint">os campos são preenchidos um a um</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ ENDPOINTS ============ -->
     <section class="section" id="endpoints">
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">02 / API reference</p>
+            <p class="label">03 / API reference</p>
             <h2 class="section__title">Endpoints</h2>
           </div>
           <p class="section__desc">
@@ -199,7 +266,7 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">03 / Interactive</p>
+            <p class="label">04 / Interactive</p>
             <h2 class="section__title">API playground</h2>
           </div>
           <p class="section__desc">Conecte à sua instância local para executar uma chamada real.</p>
@@ -244,7 +311,7 @@
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">04 / Quick start</p>
+            <p class="label">05 / Quick start</p>
             <h2 class="section__title">Comece em poucos passos</h2>
           </div>
           <p class="section__desc">Requisitos: Bun 1.3+ e Chrome ou Edge para a extensão.</p>
@@ -305,7 +372,7 @@ cp .env.example .env</pre>
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">05 / Security</p>
+            <p class="label">06 / Security</p>
             <h2 class="section__title">Autenticação</h2>
           </div>
           <p class="section__desc">Todas as rotas <code>/v1</code> exigem o header <code>x-api-key</code>.</p>
@@ -337,7 +404,7 @@ cp .env.example .env</pre>
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">06 / Traffic control</p>
+            <p class="label">07 / Traffic control</p>
             <h2 class="section__title">Rate limit &amp; idempotência</h2>
           </div>
         </div>
@@ -367,7 +434,7 @@ cp .env.example .env</pre>
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">07 / Chrome extension</p>
+            <p class="label">08 / Chrome extension</p>
             <h2 class="section__title">Preencha formulários em segundos</h2>
           </div>
           <p class="section__desc">Extensão Manifest V3 para Chrome e Edge.</p>
@@ -397,7 +464,7 @@ cp .env.example .env</pre>
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="label">08 / Responsible use</p>
+            <p class="label">09 / Responsible use</p>
             <h2 class="section__title">Uso responsável</h2>
           </div>
         </div>
@@ -520,6 +587,89 @@ cp .env.example .env</pre>
         pgStatus.dataset.state = 'err';
       }
     });
+
+    /* ----- Demo interativo (como funciona) ----- */
+    const demoForm = document.getElementById('demoForm');
+    if (demoForm) {
+      const demoFill = document.getElementById('demoFill');
+      const demoReset = document.getElementById('demoReset');
+      const demoStatus = document.getElementById('demoStatus');
+      const demoSteps = [...document.querySelectorAll('.demo__step')];
+      const demoInputs = [...demoForm.querySelectorAll('input[data-fill]')];
+      const demoData = {
+        nome: 'Maria Souza',
+        cpf: '529.982.247-25',
+        email: 'maria.souza@example.com',
+        telefone: '(11) 98888-1234',
+        nascimento: '07/09/1994',
+        cidade: 'São Paulo / SP',
+      };
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      let demoRunning = false;
+
+      const setStep = (n) => {
+        demoSteps.forEach((el) => {
+          const s = Number(el.dataset.step);
+          el.classList.toggle('is-active', s === n);
+          el.classList.toggle('is-done', s < n);
+        });
+      };
+      const setStatus = (text, state) => {
+        demoStatus.textContent = text;
+        demoStatus.dataset.state = state;
+      };
+
+      const typeInto = async (input, value) => {
+        input.classList.add('is-filling');
+        input.value = '';
+        if (reduceMotion) {
+          input.value = value;
+        } else {
+          for (const ch of value) {
+            input.value += ch;
+            await wait(20);
+          }
+        }
+        input.classList.remove('is-filling');
+        input.classList.add('is-filled');
+        input.closest('.mock__field')?.classList.add('is-filled');
+      };
+
+      const runDemo = async () => {
+        if (demoRunning) return;
+        demoRunning = true;
+        demoFill.disabled = true;
+        demoFill.textContent = 'Preenchendo…';
+        setStep(2);
+        setStatus('preenchendo…', 'run');
+        for (const input of demoInputs) {
+          await typeInto(input, demoData[input.dataset.fill] ?? '');
+          await wait(reduceMotion ? 0 : 90);
+        }
+        setStep(3);
+        setStatus(`✓ ${demoInputs.length}/${demoInputs.length} campos preenchidos`, 'done');
+        demoFill.disabled = false;
+        demoFill.textContent = '↻ Preencher de novo';
+        demoRunning = false;
+      };
+
+      const resetDemo = () => {
+        if (demoRunning) return;
+        demoInputs.forEach((input) => {
+          input.value = '';
+          input.classList.remove('is-filled', 'is-filling');
+          input.closest('.mock__field')?.classList.remove('is-filled');
+        });
+        setStep(1);
+        setStatus('aguardando', 'idle');
+        demoFill.disabled = false;
+        demoFill.textContent = '▶ Preencher formulário';
+      };
+
+      demoFill.addEventListener('click', runDemo);
+      demoReset.addEventListener('click', resetDemo);
+    }
   </script>
 </body>
 </html>
