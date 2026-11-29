@@ -1,0 +1,46 @@
+site/styles/components.css
+  s_648a10005cfa7d::t_673ff7adbddc34 521-661
+  s_648a10005cfa7d::t_c494b7c134e208 805
+  s_648a10005cfa7d::t_ae1b2331b0978d 56,65-66
+  s_648a10005cfa7d::t_d1137fc1971b7c 772-773
+  s_648a10005cfa7d::t_9c3ea3076d538b 816-817
+  s_648a10005cfa7d::t_66362dc7bb5de5 766-770
+.spec/specs/site.md
+  s_648a10005cfa7d::t_86c7c5284330a6 47
+  s_648a10005cfa7d::t_e5b48798024639 88-89
+  s_648a10005cfa7d::t_6528f775493030 28
+  s_648a10005cfa7d::t_8f049e3bb7b3ba 29-39
+  s_648a10005cfa7d::t_3d6fdbf42ad95a 77
+  s_648a10005cfa7d::t_92ed8c905ef083 17
+site/index.html
+  s_648a10005cfa7d::t_4393f1ddb11f56 437
+  s_648a10005cfa7d::t_439b038484ef51 208
+  s_648a10005cfa7d::t_4832eac523ae5d 269
+  s_648a10005cfa7d::t_6119d898ab346d 467
+  s_648a10005cfa7d::t_f6c6f1747da01e 375
+  s_648a10005cfa7d::t_41885432642fdc 314
+  s_648a10005cfa7d::t_aab0c723ce98ad 590-672
+  s_648a10005cfa7d::t_db708ee28eab94 407
+  s_648a10005cfa7d::t_61dca03bc639c1 136-202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d6c28ddd0ec830100dd74cab2e72219e8cd36a2",
+  "prompts": {},
+  "humans": {
+    "h_8e5d3e2ce230b9": {
+      "author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
