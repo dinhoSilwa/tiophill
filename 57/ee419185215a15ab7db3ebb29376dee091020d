@@ -1,0 +1,29 @@
+.spec/specs/site.md
+  s_648a10005cfa7d::t_2da766b8d96a1f 91
+  s_648a10005cfa7d::t_1fb6f137a8379b 23
+site/index.html
+  s_648a10005cfa7d::t_0e2faed50582a7 449
+README.md
+  s_648a10005cfa7d::t_0b4fab49240f85 212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "57ee419185215a15ab7db3ebb29376dee091020d",
+  "prompts": {},
+  "humans": {
+    "h_8e5d3e2ce230b9": {
+      "author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
