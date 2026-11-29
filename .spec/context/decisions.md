@@ -186,3 +186,9 @@
 - **Decisão:** (1) guardar **valores** dos campos por padrão, com toggle "Guardar valores" (dados são sintéticos); (2) retenção **configurável**, padrão 500 (limite 2000), FIFO em `tiophill.history`; (3) export em **JSON** nesta versão (CSV fora); (4) **gráfico** de 14 dias em CSS puro; (5) painel em aba cheia via `chrome.tabs.create` (sem `web_accessible_resources`); (6) gravação no **popup** (sem service worker — BL-13 fica adiado); (7) escrita via `withHistory`, fila RMW única por contexto, com fallback de cota.
 - **Justificativa:** valores sintéticos e locais tornam o toggle suficiente para privacidade; 500 eventos cabem folgado na cota (~10 MB); CSS puro evita dependências na extensão.
 - **Consequências:** `extension/history.js`, `dashboard.{html,css,js}`, `popup.js` (recordFill), `content.js` (`label` + `filledRefs`), manifest 0.2.0. Testes puros em `tests/history.test.js`. Validação manual no Chrome segue como BL-03.
+
+### DEC-034 · Portabilidade de runtime: Node + Bun (SPEC-006)
+- **Status:** implementado · **Revisa:** DEC-004 (Bun como stack obrigatória)
+- **Decisão:** API e testes rodam em Bun ≥ 1.3 **e** Node ≥ 22, com Bun como caminho rápido opcional. Implementado com: driver SQLite plugável (`src/db/driver.ts` — `bun:sqlite` no Bun, `node:sqlite` no Node), testes em `vitest`, lane Node via `tsx` (`dev:node`/`start:node`/`seed:node`), `.env` via `process.loadEnvFile()` (sem `dotenv`), mantido só `bun.lock`, Docker mantido em Bun e CI com matrix Bun + Node 22/24.
+- **Justificativa:** pedido do usuário para não ficar acoplado ao Bun; o acoplamento real era raso (1 import `bun:sqlite` + `bun:test`).
+- **Consequências:** ver [SPEC-006](../specs/runtime-portability.md). `build` segue Bun (Docker) e não há build Node compilado — `tsx` cobre o lane Node, por causa dos imports relativos sem extensão.

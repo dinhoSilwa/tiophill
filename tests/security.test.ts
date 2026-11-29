@@ -1,7 +1,7 @@
 process.env.SEED_API_KEY = 'telemetry-test-key';
 delete process.env.CORS_ORIGINS;
 
-import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import request from 'supertest';
 import { createApp, type AppBundle } from '../src/index';
 import { fingerprintApiKey } from '../src/utils/fingerprint';

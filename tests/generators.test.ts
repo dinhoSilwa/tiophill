@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it } from 'vitest';
 import { gerarCartao, BANDEIRAS } from '../src/generators/cartao';
 import { gerarCnpj } from '../src/generators/cnpj';
 import { gerarCpf } from '../src/generators/cpf';

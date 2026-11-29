@@ -1,3 +1,4 @@
+import '../src/env';
 import { createDb, seedApiKey } from '../src/db/connection';
 
 const dbPath = process.argv[2];

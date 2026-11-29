@@ -3,7 +3,7 @@ process.env.SEED_API_KEY = 'dev-key-123';
 delete process.env.CORS_ORIGINS;
 
 import request from 'supertest';
-import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp, type AppBundle } from '../src/index';
 
 const DEV_KEY = 'dev-key-123';

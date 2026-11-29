@@ -7,11 +7,11 @@
 
 | Camada | Tecnologia |
 |---|---|
-| Runtime/PM/testes | **Bun 1.3+** (`bun:sqlite`, `bun:test`) |
+| Runtime/PM/testes | **Node 22+ ou Bun 1.3+** · **vitest** (qualquer PM) |
 | HTTP | **Express 4** |
 | Linguagem | **TypeScript** strict, ESM |
 | Documentação | `swagger-jsdoc` + `swagger-ui-express` |
-| Banco | SQLite (WAL) via `bun:sqlite` |
+| Banco | SQLite (WAL) via driver plugável (`bun:sqlite` / `node:sqlite`) |
 | Extensão | Chrome/Edge **Manifest V3** (HTML/CSS/JS puro) |
 | Site | HTML + **CSS puro** (design system em `site/styles`) |
 | Ícones | PowerShell `System.Drawing` (geração pontual) |
@@ -24,7 +24,7 @@ bun run dev        # watch em http://localhost:3000 (Swagger em /docs e /openapi
 bun run start      # sem watch
 bun run build      # bundle em dist/ (target Bun)
 bun run seed       # cria o banco e semeia a chave (SEED_API_KEY ou tk_ gerada)
-bun test           # testes (bun:test)
+bun run test       # testes (vitest)
 bun run typecheck  # tsc --noEmit
 docker build -t tiophill:local .   # imagem multi-stage
 docker compose up -d               # execução endurecida
@@ -35,13 +35,15 @@ docker compose up -d               # execução endurecida
 ```
 src/
   server.ts            # bootstrap HTTP (porta via env)
+  env.ts               # carrega .env no Node (no-op no Bun)
   index.ts             # createApp: middlewares e rotas
   docs.ts              # OpenAPI (swagger-jsdoc)
   data.ts              # carrega nomes/cidades/bins
   errors.ts            # AppError
   telemetry.ts         # NDJSON no stdout
   cache/               # apiKeys (memória) e idempotency
-  db/connection.ts     # bun:sqlite + WAL + schema/seed
+  db/driver.ts         # driver SQLite (bun:sqlite / node:sqlite)
+  db/connection.ts     # abre o banco (WAL) + schema/seed
   generators/          # cpf, cnpj, cartao, pessoa
   validators/          # cpf, cnpj
   middleware/          # auth, cors, rateLimit, requestLogger, error

@@ -26,6 +26,7 @@
 | BL-16 | Resolver conflitos da SPEC-005 antes de implementar | P0 | done | créditos removidos; seed `tk_` (DEC-027); CORS 403 definido (DEC-028) |
 | BL-17 | Validar build/execução Docker quando o engine estiver online | P1 | done | build ok; container read-only/volume, `/health` 200, healthcheck healthy |
 | BL-18 | Criar tag `v1.0.0`, tornar o pacote GHCR público e validar o release | P1 | done | release `46196230020`; tags `1.0.0`, `1.0`, `latest`; pull anônimo ok |
+| BL-19 | Desacoplar runtime: rodar em Node + Bun (qualquer gerenciador) | P1 | done | SPEC-006, DEC-034; driver SQLite plugável (`node:sqlite`), `vitest`, `tsx` no lane Node, CI matrix Bun+Node |
 
 ## Concluído
 
@@ -45,3 +46,4 @@
 | — | Deploy no Dokploy estabilizado com named volume `tiophill-data` (DEC-030) | 2026-11-28 |
 | — | Segurança: telemetria sem chave (DEC-031), v1.0.1, porta 3000 no loopback, `pull_policy` e rotação manual (DEC-032) | 2026-11-28 |
 | — | Painel de histórico da extensão 0.2.0 (SPEC-004, DEC-033): gravação no popup, KPIs, gráfico 14 dias, busca/filtro, export/limpar | 2026-11-28 |
+| — | Portabilidade de runtime Node + Bun (SPEC-006, DEC-034): driver SQLite plugável, vitest, lane Node via `tsx`, CI matrix | 2026-11-28 |

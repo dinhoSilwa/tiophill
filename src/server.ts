@@ -1,3 +1,4 @@
+import './env';
 import { createApp } from './index';
 
 const bundle = createApp();

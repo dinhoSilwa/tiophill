@@ -17,30 +17,37 @@
 
 ## Requisitos
 
-- [Bun](https://bun.sh) 1.3+ (runtime, package manager e test runner)
+- **Node.js 22+** (recomendado 24) **ou** **Bun 1.3+** — a API roda nos dois runtimes. O SQLite usa `node:sqlite` no Node (experimental; emite um aviso) e `bun:sqlite` no Bun.
+- Qualquer gerenciador de pacotes: **npm**, **yarn**, **pnpm** ou **bun**.
 - Chrome ou Edge (para a extensão)
 
 ## Instalação
 
+Instale com o gerenciador que preferir:
+
 ```bash
-bun install
-cp .env.example .env   # opcional — o Bun carrega o .env automaticamente
+bun install            # ou: npm install / yarn / pnpm install
+cp .env.example .env   # opcional — Bun e Node carregam o .env automaticamente
 ```
 
 ## Rodando
 
-```bash
-bun run dev        # watch em http://localhost:3000 (Swagger em /docs)
-bun run start      # sem watch
-bun run build      # bundle em dist/ (target Bun)
-bun run seed       # cria o banco e semeia a API key de desenvolvimento
-bun test           # testes (bun:test)
-bun run typecheck  # checagem de tipos (tsc --noEmit)
-```
+Os comandos têm dois "lanes"; escolha conforme o runtime. `test` e `typecheck` são os mesmos em ambos.
+
+| Tarefa | Bun | Node |
+|---|---|---|
+| Dev (watch) | `bun run dev` | `npm run dev:node` |
+| Start | `bun run start` | `npm run start:node` |
+| Build (bundle para Docker) | `bun run build` | — |
+| Seed | `bun run seed` | `npm run seed:node` |
+| Testes (vitest) | `bun run test` | `npm test` |
+| Tipos | `bun run typecheck` | `npm run typecheck` |
+
+Em ambos, o servidor sobe em `http://localhost:3000` (Swagger em `/docs`).
 
 ## Configuração (variáveis de ambiente)
 
-O projeto segue 12-factor: tudo vem de variáveis de ambiente. Copy `.env.example` para `.env` e ajuste. O Bun lê o `.env` sozinho (não precisa de `dotenv`).
+O projeto segue 12-factor: tudo vem de variáveis de ambiente. Copie `.env.example` para `.env` e ajuste. O Bun carrega o `.env` automaticamente; no Node, o servidor carrega via `process.loadEnvFile()` — sem `dotenv`.
 
 | Variável | Padrão | Descrição |
 |---|---|---|
@@ -214,7 +221,7 @@ A chave é salva apenas localmente em `chrome.storage.local` (nunca é hardcoded
 
 ### Usar
 
-Abra um formulário, clique no ícone da extensão e em **Preencher formulário**. A extensão detecta campos de **CPF, nome (completo/primeiro/sobrenome), e-mail, telefone, data de nascimento, CEP, logradouro, número, complemento, bairro, cidade e UF**, buscando uma pessoa coerente em `/v1/pessoas` e preenchendo via setter nativo + eventos `input`/`change` (compatível com React/Vue).
+Abra um formulário, clique no ícone da extensão e em **Preencher formulário**. A extensão detecta campos de **CPF, nome (completo/primeiro/sobrenome), e-mail, telefone, data de nascimento, CEP, logradouro, número, complemento, bairro, cidade e UF**, buscando uma pessoa coerente em `/v1/pessoas` e preenchendo via setter nativo + eventos `input`/`change` (compatível com React/Vue). Para testar, sirva a página [`demo/cadastro.html`](demo/cadastro.html) localmente (ex.: `npx serve .` e abra `/demo/cadastro.html`). Campos de cartão e CNPJ também são reconhecidos (classificados), mas ainda não são preenchidos.
 
 ### Histórico e painel
 
@@ -223,7 +230,7 @@ Cada preenchimento bem-sucedido é registrado localmente (`chrome.storage.local`
 - KPIs (formulários, campos, sites distintos e último preenchimento) e gráfico dos últimos 14 dias;
 - histórico agrupado por dia, com detalhe campo a campo (`label → valor`);
 - busca, filtro por site, **Exportar JSON** e **Limpar histórico** (com confirmação);
-- toggle **Guardar valores** (desligado, grava só os nomes dos campos) e retenção de 50–2000 eventos.
+- toggle **Guardar valores** (**ligado** por padrão; desligado grava só os nomes dos campos) e retenção configurável (padrão 500, até 2000 eventos).
 
 Tudo fica no seu navegador — o histórico nunca é enviado à API e some se a extensão for removida.
 
@@ -231,27 +238,33 @@ Tudo fica no seu navegador — o histórico nunca é enviado à API e some se a 
 
 ```
 src/
-  server.ts            # bootstrap HTTP
+  server.ts            # bootstrap HTTP (carrega .env)
+  env.ts               # carrega .env no Node (no-op no Bun)
   index.ts             # createApp: middlewares e rotas
   docs.ts              # OpenAPI (swagger-jsdoc)
   data.ts              # carrega nomes/cidades/bins
   errors.ts            # AppError
   telemetry.ts         # NDJSON no stdout
   cache/               # apiKeys (memória) e idempotency
-  db/connection.ts     # bun:sqlite + WAL + schema/seed
+  db/driver.ts         # driver SQLite (bun:sqlite / node:sqlite)
+  db/connection.ts     # abre o banco (WAL) + schema/seed
   generators/          # cpf, cnpj, cartao, pessoa
   validators/          # cpf, cnpj
   middleware/          # auth, cors, rateLimit, requestLogger, error
   routes/              # cpf, cnpj, pessoas, cartao, validar
   types/               # augmentação do Express
-  utils/               # random, text
-tests/                 # api.test.ts, generators.test.ts
+  utils/               # random, text, fingerprint
+tests/                 # api, generators, security, history (vitest)
 scripts/seed.ts        # cria o banco e semeia a chave
-extension/             # extensão Chrome (MV3)
+extension/             # extensão Chrome (MV3: popup, dashboard, options, history)
+demo/cadastro.html     # página de teste para a extensão
+site/                  # landing page (design system pixel-retrô)
+.spec/                 # segundo cérebro SDD (contexto, decisões, specs, backlog)
+vitest.config.ts       # configuração do vitest
 data/                  # nomes.json, cidades.json, bins.json + app.db (WAL)
 Dockerfile             # imagem multi-stage (Bun)
 docker-compose.yml     # execução endurecida (read-only, cap-drop ALL)
-.github/workflows/     # CI e release para o GHCR
+.github/workflows/     # CI (matrix Bun + Node) e release para o GHCR
 ```
 
 ## Aviso de uso

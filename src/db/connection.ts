@@ -1,10 +1,10 @@
-import { Database } from 'bun:sqlite';
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { emit } from '../telemetry';
+import { openDatabase, type DB } from './driver';
 
-export type DB = Database;
+export type { DB } from './driver';
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS api_keys (
@@ -19,7 +19,7 @@ export function createDb(dbPath?: string): DB {
     fs.mkdirSync(path.dirname(resolved), { recursive: true });
   }
 
-  const db = new Database(resolved);
+  const db = openDatabase(resolved);
   db.exec('PRAGMA journal_mode = WAL;');
   db.exec('PRAGMA synchronous = NORMAL;');
   db.exec('PRAGMA foreign_keys = ON;');

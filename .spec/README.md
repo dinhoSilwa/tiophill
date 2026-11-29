@@ -4,7 +4,7 @@
 > Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
 
 **Última atualização:** 2026-11-28
-**Estado atual:** API v1, extensão, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). **Painel de histórico da extensão implementado (v0.2.0, SPEC-004/DEC-033)** — validação manual no Chrome pendente (BL-03).
+**Estado atual:** API v1, extensão, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). **Painel de histórico da extensão implementado (v0.2.0, SPEC-004/DEC-033)** — validação manual no Chrome pendente (BL-03). **Portabilidade Node + Bun implementada (SPEC-006/DEC-034, BL-19): driver SQLite plugável, vitest, lane Node via `tsx`; CI matrix Bun+Node.**
 
 ---
 
@@ -32,7 +32,8 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 │  ├─ extension.md               extensão Chrome (implementado)
 │  ├─ site.md                    design system + landing (implementado)
 │  ├─ ci-docker.md               Docker + CI/GHCR (implementado)
-│  └─ extension-dashboard.md     histórico/gestão (implementado)
+│  ├─ extension-dashboard.md     histórico/gestão (implementado)
+│  └─ runtime-portability.md     Node + Bun / qualquer PM (implementado)
 ├─ backlog/
 │  └─ backlog.md                 próximos itens (BL-##)
 └─ handoffs/
@@ -40,7 +41,8 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
    ├─ 2026-11-28-spec-005-docker-ci.md    entrega Docker/CI (HO-002)
    ├─ 2026-11-28-deploy-dokploy.md        deploy Dokploy + named volume (HO-003)
    ├─ 2026-11-28-security-deploy.md       segurança + deploy v1.0.1 (HO-004)
-   └─ 2026-11-28-extension-dashboard.md   painel de histórico da extensão (HO-005)
+   ├─ 2026-11-28-extension-dashboard.md   painel de histórico da extensão (HO-005)
+   └─ 2026-11-28-runtime-portability.md   portabilidade Node + Bun (HO-006)
 ```
 
 ## Convenções
@@ -68,4 +70,5 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 - Site → [specs/site.md](specs/site.md)
 - Docker/CI → [specs/ci-docker.md](specs/ci-docker.md)
 - Dashboard da extensão → [specs/extension-dashboard.md](specs/extension-dashboard.md)
+- Portabilidade de runtime (Node + Bun) → [specs/runtime-portability.md](specs/runtime-portability.md)
 - Visão geral → [context/overview.md](context/overview.md)

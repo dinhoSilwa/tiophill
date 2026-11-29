@@ -6,7 +6,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  bun:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,5 +17,42 @@ jobs:
 
       - run: bun install --frozen-lockfile
       - run: bun run typecheck
-      - run: bun test
+      - run: bun run test
       - run: bun run build
+
+      - name: Smoke (boot dist + /health)
+        run: |
+          SEED_API_KEY=ci-key PORT=3000 DB_PATH=:memory: bun dist/server.js > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:3000/health >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          curl -fsS http://localhost:3000/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'x-api-key: ci-key' http://localhost:3000/v1/cpf)" = "200"
+
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Smoke (boot + /health)
+        run: |
+          SEED_API_KEY=ci-key PORT=3000 DB_PATH=:memory: npm run start:node > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:3000/health >/dev/null 2>&1 && break
+            sleep 0.5
+          done
+          curl -fsS http://localhost:3000/health
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'x-api-key: ci-key' http://localhost:3000/v1/cpf)" = "200"
