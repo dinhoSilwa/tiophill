@@ -1,0 +1,27 @@
+.spec/handoffs/2026-11-28-runtime-portability.md
+  s_648a10005cfa7d::t_1c2f5a923c7bdf 29
+  s_648a10005cfa7d::t_541e33593502ff 25
+.spec/specs/runtime-portability.md
+  s_648a10005cfa7d::t_6cc0b72b7f8524 79
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9891ffb643b8d63b0842cd5eb3a97eea35513640",
+  "prompts": {},
+  "humans": {
+    "h_8e5d3e2ce230b9": {
+      "author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
