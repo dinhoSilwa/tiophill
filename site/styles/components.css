@@ -519,7 +519,7 @@
 .step p { font-size: var(--fs-1); color: var(--ink-soft); margin-bottom: var(--s-3); }
 
 /* ---------- Demo interativo (como funciona) ---------- */
-.demo { display: grid; gap: var(--s-5); }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
 
 .demo__steps {
   list-style: none;
@@ -564,6 +564,7 @@
 .demo__step.is-done span { background: var(--green); }
 
 .mock {
+  min-width: 0;
   background: var(--paper);
   border: var(--border);
   box-shadow: var(--shadow-hard);
@@ -578,8 +579,9 @@
   color: var(--code-ink);
   font-family: var(--font-mono);
   font-size: var(--fs-0);
+  overflow: hidden;
 }
-.mock__dots { display: flex; gap: 5px; }
+.mock__dots { display: flex; gap: 5px; flex-shrink: 0; }
 .mock__dots i {
   width: 10px;
   height: 10px;
@@ -588,8 +590,16 @@
 }
 .mock__dots i:nth-child(2) { background: var(--yellow); }
 .mock__dots i:nth-child(3) { background: var(--green); }
-.mock__url { color: var(--code-dim); }
+.mock__url {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--code-dim);
+}
 .mock__ext {
+  flex-shrink: 0;
   margin-left: auto;
   padding: 1px 8px;
   color: var(--ink);
@@ -774,7 +784,7 @@ table.cfg td:first-child { color: var(--ink); font-weight: 700; }
   .hero__grid { grid-template-columns: 1fr; gap: var(--s-7); }
   .portrait { justify-self: start; width: min(72%, 300px); order: -1; }
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .playground { grid-template-columns: 1fr; }
+  .playground { grid-template-columns: minmax(0, 1fr); }
   .playground__form { border-right: 0; border-bottom: var(--border); }
   .endpoint { grid-template-columns: 70px 1fr; }
   .endpoint__desc { grid-column: 1 / -1; }
@@ -801,7 +811,7 @@ table.cfg td:first-child { color: var(--ink); font-weight: 700; }
   .main-nav a:last-child { border-bottom: 0; }
   .main-nav .main-nav__external { box-shadow: none; }
   .hero h1 { font-size: clamp(24px, 8vw, 38px); }
-  .feature-grid, .card-grid { grid-template-columns: 1fr; }
+  .feature-grid, .card-grid { grid-template-columns: minmax(0, 1fr); }
   .demo__steps { grid-template-columns: 1fr; }
   .section__head { flex-direction: column; align-items: flex-start; }
   .site-footer .container { flex-direction: column; }
@@ -811,8 +821,8 @@ table.cfg td:first-child { color: var(--ink); font-weight: 700; }
   .brand__tag { display: none; }
   .btn { width: 100%; }
   .btn-row { flex-direction: column; }
-  .step { grid-template-columns: 44px 1fr; }
+  .step { grid-template-columns: 44px minmax(0, 1fr); }
   .step::before { width: 44px; height: 44px; font-size: var(--fs-3); }
-  .mock__form { grid-template-columns: 1fr; }
+  .mock__form { grid-template-columns: minmax(0, 1fr); }
   .mock__foot { flex-direction: column; align-items: flex-start; gap: var(--s-1); }
 }
