@@ -209,7 +209,7 @@ Extensão em Manifest V3 na pasta [`extension/`](extension). Ela identifica os c
 
 Baixe o pacote mais recente e descompacte, ou use a pasta `extension/` do repositório:
 
-1. [Baixar extensão (.zip)](https://github.com/dinhoSilwa/tiophill/releases/latest/download/tiophill-extension.zip) e descompacte.
+1. [Baixar extensão (.zip)](https://github.com/dinhoSilwa/tiophill/releases/latest/download/tiophill-extension.zip) e descompacte. Todas as versões ficam na [página de releases](https://github.com/dinhoSilwa/tiophill/releases).
 2. `chrome://extensions` → ative o **Modo do desenvolvedor**.
 3. **Carregar sem compactação** → selecione a pasta `extension/` (do zip extraído ou do repositório).
 

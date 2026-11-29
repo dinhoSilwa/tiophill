@@ -20,7 +20,7 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | `#quickstart` | 3 passos (install, seed, dev) |
 | `#autenticacao` | Chave de desenvolvimento vs. chave gerada (`tk_…`) |
 | `#limites` | Token bucket, idempotência, telemetria |
-| `#extensao` | Instalação (download `.zip` do GitHub Release + sideload), configuração, campos e link para a demo |
+| `#extensao` | Instalação (download direto `.zip` + link para a página de releases no GitHub, sideload), configuração, campos e link para a demo |
 | `#seguranca` | Uso responsável |
 | CTA final | "Pronto para testar?" + links Swagger/OpenAPI |
 | Rodapé | Marca, GitHub, docs e demo |
@@ -88,6 +88,7 @@ Formulário com **Base URL** (padrão `http://localhost:3000/v1`), **API key** (
 - [x] JS inline sem erro de sintaxe (nav, scrollspy, copiar, playground, demo interativo).
 - [x] Demo interativo validado por screenshot (Chrome headless/CDP): estado vazio e preenchido (`6/6`), steps e checks corretos.
 - [x] Todos os assets respondem 200 quando servidos estaticamente.
+- [x] Seção Extensão com download direto do `.zip` e link para a página de releases (ambas as URLs respondem 200).
 - [x] Desktop 1440px e mobile 500px validados por screenshot (Chrome headless).
 - [x] Hero legível (Space Mono) e eyebrow removido.
 - [x] Sem sidebar; nav horizontal fixa.
