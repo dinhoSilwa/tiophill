@@ -76,7 +76,7 @@ Scripts: `dev:node`, `start:node`, `seed:node`, `test`, `test:watch`, `typecheck
 - [x] Banco via driver nos dois runtimes (seed + auth); `:memory:` funciona.
 - [x] `bun run typecheck` limpo.
 - [x] README documenta Node **e** Bun e qualquer gerenciador.
-- [ ] CI matrix (Bun + Node 22/24) verde — verificar no primeiro push (não executado localmente).
+- [x] CI matrix (Bun + Node 22/24) verde (run `46207659875`).
 
 ## Decisões resolvidas
 1. **Driver Node:** `node:sqlite` (zero-dependência) — escolhido.

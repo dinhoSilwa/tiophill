@@ -22,10 +22,10 @@
 - Node via `tsx`: `/health` 200, `/v1/cpf` sem chave 401 e com chave 200 (node:sqlite).
 - Bun: `bun src/server.ts` e `bun dist/server.js` → `/health` 200 e `/v1/cpf` 200 (bun:sqlite).
 - `bun run build` → bundle ok.
-- **Pendente:** confirmar o job `node` (matrix 22/24) verde no GitHub Actions após o push.
+- **CI:** run `46207659875` — jobs `bun`, `node (22)` e `node (24)` verdes.
 
 ## Pendências / próximos passos
 
-- **BL-19:** verificar o CI matrix no Actions; se o Node 22 reclamar de `node:sqlite` (flag experimental), ajustar para `node-version: 24` ou setar `NODE_OPTIONS=--experimental-sqlite` só no 22.
+- **BL-19:** concluído — CI matrix confirmado verde (`bun`, `node 22`, `node 24`).
 - Opcional: atualizar o **site** (`site/index.html`) — o quickstart ainda diz "instale com Bun"; agora vale citar npm/Node.
 - Seguem abertos: BL-03 (QA da extensão no Chrome), BL-04/BL-05 (cartão/CNPJ), BL-07 (UI pixel-retrô do popup).
