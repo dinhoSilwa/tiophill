@@ -1,0 +1,34 @@
+.github/workflows/release.yml
+  s_648a10005cfa7d::t_e44ba323c33379 49-65
+.spec/specs/ci-docker.md
+  s_648a10005cfa7d::t_07414e0544eba9 181
+  s_648a10005cfa7d::t_fbb744f8b236f5 127
+  s_648a10005cfa7d::t_0ca54ccf9c98d6 134-138
+site/index.html
+  s_648a10005cfa7d::t_012e8c4c3137df 445-450
+README.md
+  s_648a10005cfa7d::t_f2094e70320d3c 210-214
+.spec/specs/site.md
+  s_648a10005cfa7d::t_314c1840e749dc 23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "932579f3d4cd1bb630104d51de1d6cc4fa6bc184",
+  "prompts": {},
+  "humans": {
+    "h_8e5d3e2ce230b9": {
+      "author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
