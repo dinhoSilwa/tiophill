@@ -135,7 +135,7 @@ Serviço `api`:
   1. `actions/checkout@v4`
   2. `zip -r tiophill-extension.zip extension` — empacota a pasta `extension/` (com `manifest.json` na raiz do diretório), para o sideload via "Carregar sem compactação".
   3. `softprops/action-gh-release@v2` publica o asset `tiophill-extension.zip` no Release da tag.
-- **Asset estável:** site e README apontam para `https://github.com/dinhoSilwa/tiophill/releases/latest/download/tiophill-extension.zip`; por isso o nome do asset é fixo. O download só funciona depois que existir um Release com esse asset (a partir da primeira tag `v*` que rodar o workflow). Não há binário no repositório.
+- **Asset estável:** site e README apontam para `https://github.com/dinhoSilwa/tiophill/releases/latest/download/tiophill-extension.zip`; por isso o nome do asset é fixo. O site também linka a página de releases (`/releases/latest`). O download só funciona depois que existir um Release com esse asset (a partir da primeira tag `v*` que rodar o workflow). Não há binário no repositório.
 
 ---
 

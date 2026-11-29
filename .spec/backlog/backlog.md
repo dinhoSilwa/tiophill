@@ -1,6 +1,6 @@
 # Backlog
 
-- **Atualizado:** 2026-11-28 (pós-SPEC-005)
+- **Atualizado:** 2026-11-28 (pós-SPEC-006)
 - Prioridade: **P0** (bloqueia/urgente), **P1** (próximo), **P2** (depois), **P3** (ideia).
 - Status: `todo`, `doing`, `done`, `blocked`.
 
@@ -47,3 +47,5 @@
 | — | Segurança: telemetria sem chave (DEC-031), v1.0.1, porta 3000 no loopback, `pull_policy` e rotação manual (DEC-032) | 2026-11-28 |
 | — | Painel de histórico da extensão 0.2.0 (SPEC-004, DEC-033): gravação no popup, KPIs, gráfico 14 dias, busca/filtro, export/limpar | 2026-11-28 |
 | — | Portabilidade de runtime Node + Bun (SPEC-006, DEC-034): driver SQLite plugável, vitest, lane Node via `tsx`, CI matrix | 2026-11-28 |
+| — | Demo interativo da landing (passo 1–3), menu sem quebra e fim do overflow horizontal no mobile (SPEC-003) | 2026-11-28 |
+| — | Distribuição da extensão via GitHub Release `v1.0.2` (DEC-035): download `.zip` + link da página de releases no site/README | 2026-11-28 |

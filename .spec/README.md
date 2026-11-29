@@ -4,7 +4,7 @@
 > Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
 
 **Última atualização:** 2026-11-28
-**Estado atual:** API v1, extensão, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). **Painel de histórico da extensão implementado (v0.2.0, SPEC-004/DEC-033)** — validação manual no Chrome pendente (BL-03). **Portabilidade Node + Bun implementada (SPEC-006/DEC-034, BL-19): driver SQLite plugável, vitest, lane Node via `tsx`; CI matrix Bun+Node.**
+**Estado atual:** API v1, extensão, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). **Painel de histórico da extensão implementado (v0.2.0, SPEC-004/DEC-033)** — validação manual no Chrome pendente (BL-03). **Portabilidade Node + Bun implementada (SPEC-006/DEC-034, BL-19): driver SQLite plugável, vitest, lane Node via `tsx`; CI matrix Bun+Node.** **Site: demo interativo, fim do overflow mobile e distribuição da extensão via Release `v1.0.2` — download `.zip` + link da página de releases (DEC-035).**
 
 ---
 
@@ -42,7 +42,8 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
    ├─ 2026-11-28-deploy-dokploy.md        deploy Dokploy + named volume (HO-003)
    ├─ 2026-11-28-security-deploy.md       segurança + deploy v1.0.1 (HO-004)
    ├─ 2026-11-28-extension-dashboard.md   painel de histórico da extensão (HO-005)
-   └─ 2026-11-28-runtime-portability.md   portabilidade Node + Bun (HO-006)
+   ├─ 2026-11-28-runtime-portability.md   portabilidade Node + Bun (HO-006)
+   └─ 2026-11-28-site-demo-release.md      site: demo, mobile e download da extensão (HO-007)
 ```
 
 ## Convenções
@@ -62,7 +63,7 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 
 ## Atalhos
 
-- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-extension-dashboard.md)
+- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-site-demo-release.md)
 - Decisões → [decisions.md](context/decisions.md)
 - Pendências → [backlog.md](backlog/backlog.md)
 - API → [specs/api.md](specs/api.md)

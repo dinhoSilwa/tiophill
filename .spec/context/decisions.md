@@ -127,7 +127,7 @@
 ### DEC-023 · Git e publicação
 - **Status:** aceito
 - **Decisão:** repositório `https://github.com/dinhoSilwa/tiophill.git`, branch `main`, commits convencionais com `Co-Authored-By`.
-- **Consequências:** cada fase é commitada e enviada; site ainda **não** está hospedado (só no repo).
+- **Consequências:** cada fase é commitada e enviada. *(Atualizado por DEC-035: o site está no GitHub Pages, `/site/`.)*
 
 ### DEC-024 · Dashboard/histórico da extensão
 - **Status:** aceito (implementado em 2026-11-28)
@@ -192,3 +192,9 @@
 - **Decisão:** API e testes rodam em Bun ≥ 1.3 **e** Node ≥ 22, com Bun como caminho rápido opcional. Implementado com: driver SQLite plugável (`src/db/driver.ts` — `bun:sqlite` no Bun, `node:sqlite` no Node), testes em `vitest`, lane Node via `tsx` (`dev:node`/`start:node`/`seed:node`), `.env` via `process.loadEnvFile()` (sem `dotenv`), mantido só `bun.lock`, Docker mantido em Bun e CI com matrix Bun + Node 22/24.
 - **Justificativa:** pedido do usuário para não ficar acoplado ao Bun; o acoplamento real era raso (1 import `bun:sqlite` + `bun:test`).
 - **Consequências:** ver [SPEC-006](../specs/runtime-portability.md). `build` segue Bun (Docker) e não há build Node compilado — `tsx` cobre o lane Node, por causa dos imports relativos sem extensão.
+
+### DEC-035 · Distribuição da extensão via GitHub Release (download + página de releases)
+- **Status:** implementado (2026-11-28) · **Atualiza:** DEC-023 (site não hospedado)
+- **Contexto:** a extensão é instalada por sideload (sem Web Store); o usuário pediu download pelo próprio site e, depois, também acesso à página de Release ("as duas opções"). Versionar binário no repositório engorda o Git e desatualiza.
+- **Decisão:** o job `extension` do `release.yml` empacota a pasta `extension/` em `tiophill-extension.zip` (nome **fixo**) e publica no Release da tag `v*` via `softprops/action-gh-release`. Site e README usam a URL estável `.../releases/latest/download/tiophill-extension.zip` para download direto; o site também linka `.../releases/latest` (página de releases, nova aba). O site é publicado no GitHub Pages (`/site/`).
+- **Consequências:** o download só existe depois do primeiro Release com o asset (tag `v1.0.2` validada, zip com ~60 KB); a URL estável exige o nome fixo do asset; não há binário versionado no repo. **Arquivos:** `.github/workflows/release.yml`, `site/index.html`, `README.md`, [../specs/ci-docker.md](../specs/ci-docker.md) §8, [../specs/site.md](../specs/site.md).
