@@ -124,13 +124,18 @@ Serviço `api`:
 ## 8. `.github/workflows/release.yml`
 
 - **Trigger:** push de tags `v*`.
-- **Permissões:** `contents: read`, `packages: write`.
+- **Permissões:** global `contents: read`, `packages: write`; o job `extension` sobrescreve com `contents: write`.
 - **Job `docker`** (`ubuntu-latest`):
   1. `actions/checkout@v4`
   2. `docker/setup-buildx-action@v3`
   3. `docker/login-action@v3` — registry `ghcr.io`, username `${{ github.actor }}`, password `${{ secrets.GITHUB_TOKEN }}`
   4. `docker/metadata-action@v5` — imagem `ghcr.io/${{ github.repository }}`; tags semver `{{version}}`, semver `{{major}}.{{minor}}` e `latest`
   5. `docker/build-push-action@v6` — `context: .`, `push: true`, tags/labels do metadata, `cache-from: type=gha`, `cache-to: type=gha,mode=max`
+- **Job `extension`** (`ubuntu-latest`, job-level `contents: write`):
+  1. `actions/checkout@v4`
+  2. `zip -r tiophill-extension.zip extension` — empacota a pasta `extension/` (com `manifest.json` na raiz do diretório), para o sideload via "Carregar sem compactação".
+  3. `softprops/action-gh-release@v2` publica o asset `tiophill-extension.zip` no Release da tag.
+- **Asset estável:** site e README apontam para `https://github.com/dinhoSilwa/tiophill/releases/latest/download/tiophill-extension.zip`; por isso o nome do asset é fixo. O download só funciona depois que existir um Release com esse asset (a partir da primeira tag `v*` que rodar o workflow). Não há binário no repositório.
 
 ---
 
@@ -173,6 +178,7 @@ Conteúdo obrigatório:
 | CORS | `createCors` com `CORS_ORIGINS`, headers expostos e `403 CORS_FORBIDDEN` (§6) |
 | CI | `.github/workflows/ci.yml` (§7) |
 | Release GHCR | `.github/workflows/release.yml` (§8) |
+| Release extensão (.zip) | job `extension` no `release.yml`; asset `tiophill-extension.zip` no Release (§8) |
 | README Docker | badges + seção "Rodando com Docker" (§10) |
 
 ## Conflitos e pendências

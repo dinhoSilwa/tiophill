@@ -20,7 +20,7 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | `#quickstart` | 3 passos (install, seed, dev) |
 | `#autenticacao` | Chave de desenvolvimento vs. chave gerada (`tk_…`) |
 | `#limites` | Token bucket, idempotência, telemetria |
-| `#extensao` | Instalação, configuração, campos e link para a demo |
+| `#extensao` | Instalação (download `.zip` do GitHub Release + sideload), configuração, campos e link para a demo |
 | `#seguranca` | Uso responsável |
 | CTA final | "Pronto para testar?" + links Swagger/OpenAPI |
 | Rodapé | Marca, GitHub, docs e demo |
