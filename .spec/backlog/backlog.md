@@ -8,8 +8,8 @@
 
 | ID | Item | Prioridade | Status | Notas |
 |---|---|---|---|---|
-| BL-01 | Dashboard/histórico da extensão (MVP1) | P1 | todo | SPEC-004; captura no popup + `dashboard.html` (KPIs, lista, limpar) |
-| BL-02 | Dashboard MVP2: busca/filtros, export JSON/CSV, toggle de valores, retenção | P1 | todo | depende de BL-01 |
+| BL-01 | Dashboard/histórico da extensão (MVP1) | P1 | done | SPEC-004; captura no popup + `dashboard.html` (KPIs, lista, limpar) |
+| BL-02 | Dashboard MVP2: busca/filtros, export JSON/CSV, toggle de valores, retenção | P1 | done | busca, filtro por site, export JSON, toggle e retenção implementados |
 | BL-03 | Validar a extensão manualmente no Chrome (sideload + demo) | P0 | todo | QA pendente desde o MVP; registrar resultado no handoff |
 | BL-04 | Preencher campos de cartão (`cardNumber/Expiry/Cvv/Name`) via `/cartao-credito` | P2 | todo | hoje são classificados e ignorados |
 | BL-05 | Preencher CNPJ (campos `cnpj`) com `/cnpj` | P2 | todo | hoje classificados sem fonte |
@@ -21,7 +21,7 @@
 | BL-11 | Gestão de API keys (criar/revogar via API) | P3 | todo | hoje só semeadura/INSERT manual + restart |
 | BL-12 | CI/CD + empacotamento Docker (SPEC-005) | P1 | done | Dockerfile, `.dockerignore`, compose, `/health`, `CORS_ORIGINS`, workflows ci/release, badges, README Docker |
 | BL-13 | Captura em background (service worker) para histórico confiável | P3 | todo | só se o popup se mostrar insuficiente |
-| BL-14 | Gráfico de preenchimentos por dia no painel | P3 | todo | fase MVP3 |
+| BL-14 | Gráfico de preenchimentos por dia no painel | P3 | done | gráfico de 14 dias em CSS puro |
 | BL-15 | Documentar schemas no OpenAPI além do básico | P3 | todo | melhorar exemplos e respostas de erro |
 | BL-16 | Resolver conflitos da SPEC-005 antes de implementar | P0 | done | créditos removidos; seed `tk_` (DEC-027); CORS 403 definido (DEC-028) |
 | BL-17 | Validar build/execução Docker quando o engine estiver online | P1 | done | build ok; container read-only/volume, `/health` 200, healthcheck healthy |
@@ -44,3 +44,4 @@
 | — | SPEC-005: Docker, CI/GHCR, `/health`, seed `tk_`, CORS allowlist | 2026-11-28 |
 | — | Deploy no Dokploy estabilizado com named volume `tiophill-data` (DEC-030) | 2026-11-28 |
 | — | Segurança: telemetria sem chave (DEC-031), v1.0.1, porta 3000 no loopback, `pull_policy` e rotação manual (DEC-032) | 2026-11-28 |
+| — | Painel de histórico da extensão 0.2.0 (SPEC-004, DEC-033): gravação no popup, KPIs, gráfico 14 dias, busca/filtro, export/limpar | 2026-11-28 |

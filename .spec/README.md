@@ -4,7 +4,7 @@
 > Objetivo: nenhuma sessão perde contexto. Leia antes de codar; atualize depois de decidir.
 
 **Última atualização:** 2026-11-28
-**Estado atual:** API v1, extensão MVP, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). Dashboard/histórico da extensão proposto e aguardando aprovação.
+**Estado atual:** API v1, extensão, demo, site e entrega Docker/CI (SPEC-005) implementados e validados; imagem `v1.0.1` pública e rodando no GHCR/Dokploy. Telemetria não loga mais a API key (DEC-031), porta 3000 só no loopback e `pull_policy: always` (DEC-032); chave vazada rotacionada. Site no GitHub Pages (`/site/`). **Painel de histórico da extensão implementado (v0.2.0, SPEC-004/DEC-033)** — validação manual no Chrome pendente (BL-03).
 
 ---
 
@@ -32,14 +32,15 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 │  ├─ extension.md               extensão Chrome (implementado)
 │  ├─ site.md                    design system + landing (implementado)
 │  ├─ ci-docker.md               Docker + CI/GHCR (implementado)
-│  └─ extension-dashboard.md     histórico/gestão (proposta)
+│  └─ extension-dashboard.md     histórico/gestão (implementado)
 ├─ backlog/
 │  └─ backlog.md                 próximos itens (BL-##)
 └─ handoffs/
    ├─ 2026-11-28-contexto-inicial.md      estado inicial (HO-001)
    ├─ 2026-11-28-spec-005-docker-ci.md    entrega Docker/CI (HO-002)
    ├─ 2026-11-28-deploy-dokploy.md        deploy Dokploy + named volume (HO-003)
-   └─ 2026-11-28-security-deploy.md       segurança + deploy v1.0.1 (HO-004)
+   ├─ 2026-11-28-security-deploy.md       segurança + deploy v1.0.1 (HO-004)
+   └─ 2026-11-28-extension-dashboard.md   painel de histórico da extensão (HO-005)
 ```
 
 ## Convenções
@@ -59,12 +60,12 @@ Regra de ouro: **decisão não registrada não existe**. Se mudou de ideia, atua
 
 ## Atalhos
 
-- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-security-deploy.md)
+- Estado atual do projeto → [handoff mais recente](handoffs/2026-11-28-extension-dashboard.md)
 - Decisões → [decisions.md](context/decisions.md)
 - Pendências → [backlog.md](backlog/backlog.md)
 - API → [specs/api.md](specs/api.md)
 - Extensão → [specs/extension.md](specs/extension.md)
 - Site → [specs/site.md](specs/site.md)
 - Docker/CI → [specs/ci-docker.md](specs/ci-docker.md)
-- Dashboard (proposta) → [specs/extension-dashboard.md](specs/extension-dashboard.md)
+- Dashboard da extensão → [specs/extension-dashboard.md](specs/extension-dashboard.md)
 - Visão geral → [context/overview.md](context/overview.md)

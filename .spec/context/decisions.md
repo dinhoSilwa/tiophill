@@ -129,11 +129,11 @@
 - **Decisão:** repositório `https://github.com/dinhoSilwa/tiophill.git`, branch `main`, commits convencionais com `Co-Authored-By`.
 - **Consequências:** cada fase é commitada e enviada; site ainda **não** está hospedado (só no repo).
 
-### DEC-024 · Dashboard/histórico da extensão (proposta)
-- **Status:** proposto
+### DEC-024 · Dashboard/histórico da extensão
+- **Status:** aceito (implementado em 2026-11-28)
 - **Decisão:** registrar cada preenchimento no fim do `runFill` como evento (`timestamp`, origem/URL, contagens e campos); persistir em `chrome.storage.local` (`tiophill.history`, FIFO ~500); criar `dashboard.html` em aba cheia, aberto por botão no popup, com KPIs, histórico por site, detalhe de campos, filtros/export e limpar; opção de **não** guardar valores.
 - **Alternativa considerada:** IndexedDB — escala melhor, mas mais código; adotar só se o histórico crescer.
-- **Status real:** aguardando aprovação para implementar. Spec em [../specs/extension-dashboard.md](../specs/extension-dashboard.md).
+- **Consequências:** implementado com `extension/history.js` (núcleo testável), `dashboard.{html,css,js}` e gravação no popup. Spec em [../specs/extension-dashboard.md](../specs/extension-dashboard.md).
 
 ### DEC-025 · `.spec` como segundo cérebro (SDD)
 - **Status:** aceito
@@ -180,3 +180,9 @@
 - **Contexto:** a API é exposta por domínio com HTTPS (Traefik). Publicar `3000:3000` deixava a API acessível direto por `http://IP:3000`, sem TLS; e `docker compose up` não re-puxa uma imagem `latest` já em cache, então redeploys ficavam na imagem antiga.
 - **Decisão:** publicar a porta somente em `127.0.0.1:3000:3000` (acesso público só pelo proxy TLS) e usar `pull_policy: always` no serviço. Entrega por tag (`v*`) → GHCR → redeploy (webhook do Dokploy guardado localmente em `.env`, ignorado pelo Git).
 - **Consequências:** o `x-api-key` só trafega cifrado; todo redeploy puxa a imagem nova. Desenvolvimento local segue acessando `localhost:3000`. **Arquivos:** `docker-compose.yml`, `.env` (local, ignorado).
+
+### DEC-033 · Escolhas do painel de histórico (SPEC-004)
+- **Status:** aceito · **Complementa:** DEC-024
+- **Decisão:** (1) guardar **valores** dos campos por padrão, com toggle "Guardar valores" (dados são sintéticos); (2) retenção **configurável**, padrão 500 (limite 2000), FIFO em `tiophill.history`; (3) export em **JSON** nesta versão (CSV fora); (4) **gráfico** de 14 dias em CSS puro; (5) painel em aba cheia via `chrome.tabs.create` (sem `web_accessible_resources`); (6) gravação no **popup** (sem service worker — BL-13 fica adiado); (7) escrita via `withHistory`, fila RMW única por contexto, com fallback de cota.
+- **Justificativa:** valores sintéticos e locais tornam o toggle suficiente para privacidade; 500 eventos cabem folgado na cota (~10 MB); CSS puro evita dependências na extensão.
+- **Consequências:** `extension/history.js`, `dashboard.{html,css,js}`, `popup.js` (recordFill), `content.js` (`label` + `filledRefs`), manifest 0.2.0. Testes puros em `tests/history.test.js`. Validação manual no Chrome segue como BL-03.

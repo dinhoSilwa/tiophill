@@ -1,7 +1,7 @@
 # SPEC — Extensão Chrome (preenchimento de formulários)
 
 - **ID:** SPEC-002 · **Status:** implementado (MVP) · **Atualizado:** 2026-11-28
-- **Código:** `extension/manifest.json`, `extension/popup.html`, `extension/popup.js`, `extension/content.js`, `extension/options.html`, `extension/options.js`, `extension/icons/*`
+- **Código:** `extension/manifest.json`, `extension/popup.html`, `extension/popup.js`, `extension/content.js`, `extension/options.html`, `extension/options.js`, `extension/history.js`, `extension/dashboard.html`, `extension/dashboard.css`, `extension/dashboard.js`, `extension/icons/*`
 - **Limitação de validação:** o MVP foi validado por sintaxe/manifest, **não** por uso real em navegador nesta sessão (BL-13).
 
 ## Objetivo
@@ -32,6 +32,8 @@ Chaves em `chrome.storage.local`:
 |---|---|---|
 | `apiKey` | `''` | Opções |
 | `baseUrl` | `http://localhost:3000/v1` | Opções |
+| `tiophill.history` | `[]` | Painel (gravação no popup) |
+| `tiophill.settings` | `{ storeValues: true, retention: 500 }` | Painel |
 
 Opções **e** popup normalizam `baseUrl`: removem barras finais e garantem o sufixo `/v1` (adicionado se faltar). O popup normaliza em leitura, então valores salvos antes da v0.1.1 também funcionam. A chave **nunca** é hardcoded (DEC-014).
 
@@ -51,8 +53,10 @@ Opções **e** popup normalizam `baseUrl`: removem barras finais e garantem o su
 
 | Tipo | Direção | Payload → resposta |
 |---|---|---|
-| `TIOPHILL_SCAN` | popup → content | `{ fields: [{ ref, kind, type }] }` (`kind` pode ser `null`) |
-| `TIOPHILL_FILL` | popup → content | `{ assignments: [{ ref, value }] }` → `{ filled: number }` |
+| `TIOPHILL_SCAN` | popup → content | `{ fields: [{ ref, kind, type, label }] }` (`kind` pode ser `null`; `label` = rótulo curto, 40 chars) |
+| `TIOPHILL_FILL` | popup → content | `{ assignments: [{ ref, value }] }` → `{ filled: number, filledRefs: string[] }` |
+
+`filledRefs` lista apenas os refs efetivamente preenchidos (SELECT sem opção correspondente fica de fora) e alimenta o histórico — ver [extension-dashboard.md](extension-dashboard.md).
 
 `ref` é um contador por página aplicado a `data-tiophill-ref`; refs são recriados a cada scan.
 
@@ -136,7 +140,7 @@ Campos que não casam ficam com `kind: null` e não são preenchidos.
 
 ## Fora de escopo (agora)
 
-- Histórico/painel de gestão — ver [extension-dashboard.md](extension-dashboard.md) (proposta).
+- Histórico/painel — **implementado** em [extension-dashboard.md](extension-dashboard.md) (SPEC-004, v0.2.0).
 - Preenchimento de cartão/CNPJ (BL-04/BL-15).
 - UI de seleção manual de campos.
 - Preencher múltiplas pessoas ou gerar por campo.

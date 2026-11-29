@@ -216,6 +216,17 @@ A chave é salva apenas localmente em `chrome.storage.local` (nunca é hardcoded
 
 Abra um formulário, clique no ícone da extensão e em **Preencher formulário**. A extensão detecta campos de **CPF, nome (completo/primeiro/sobrenome), e-mail, telefone, data de nascimento, CEP, logradouro, número, complemento, bairro, cidade e UF**, buscando uma pessoa coerente em `/v1/pessoas` e preenchendo via setter nativo + eventos `input`/`change` (compatível com React/Vue).
 
+### Histórico e painel
+
+Cada preenchimento bem-sucedido é registrado localmente (`chrome.storage.local`, retenção padrão de 500 eventos). Clique em **Abrir painel** no popup — ou em **Opções → abrir painel de preenchimentos** — para abrir `chrome-extension://<ID>/dashboard.html` com:
+
+- KPIs (formulários, campos, sites distintos e último preenchimento) e gráfico dos últimos 14 dias;
+- histórico agrupado por dia, com detalhe campo a campo (`label → valor`);
+- busca, filtro por site, **Exportar JSON** e **Limpar histórico** (com confirmação);
+- toggle **Guardar valores** (desligado, grava só os nomes dos campos) e retenção de 50–2000 eventos.
+
+Tudo fica no seu navegador — o histórico nunca é enviado à API e some se a extensão for removida.
+
 ## Estrutura do projeto
 
 ```
