@@ -36,6 +36,7 @@
         <a href="#quickstart">Começar</a>
         <a href="#extensao">Extensão</a>
         <a href="#autenticacao">Autenticação</a>
+        <a class="main-nav__external" href="https://github.com/dinhoSilwa/tiophill" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -458,7 +459,7 @@ cp .env.example .env</pre>
     });
 
     /* ----- Scrollspy ----- */
-    const navLinks = [...mainNav.querySelectorAll('a')];
+    const navLinks = [...mainNav.querySelectorAll('a[href^="#"]')];
     const sections = navLinks
       .map((a) => document.querySelector(a.getAttribute('href')))
       .filter(Boolean);

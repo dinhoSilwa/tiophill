@@ -24,7 +24,7 @@ Apresentar o projeto tiophill em uma **landing page** com identidade própria (p
 | CTA final | "Pronto para testar?" + links Swagger/OpenAPI |
 | Rodapé | Marca, GitHub, docs e demo |
 
-A navegação é **horizontal e fixa** no topo (`site-header`). Não há sidebar (DEC-020).
+A navegação é **horizontal e fixa** no topo (`site-header`). Não há sidebar (DEC-020). O último item do menu é um link externo **GitHub ↗** para o repositório (`target="_blank" rel="noopener"`), com borda/sombra dura para se destacar. O scrollspy só considera âncoras internas (`a[href^="#"]`), então o link externo não quebra a inicialização do script.
 
 ## Design system
 
