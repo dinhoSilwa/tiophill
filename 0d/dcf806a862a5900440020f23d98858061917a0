@@ -1,0 +1,52 @@
+extension/content.js
+  s_648a10005cfa7d::t_020fc1f1c4f15b 93
+  s_648a10005cfa7d::t_00e9ca777607df 25-34
+  s_648a10005cfa7d::t_d3f2af680713d2 111,127,130
+  s_648a10005cfa7d::t_914e2f2642fe4e 140
+extension/dashboard.css
+  s_648a10005cfa7d::t_05f2dd57531680 1-368
+tests/history.test.js
+  s_648a10005cfa7d::t_49dc3779e3d6f9 15-16
+  s_648a10005cfa7d::t_55276ef3698e8f 1-14,17-149
+extension/options.js
+  s_648a10005cfa7d::t_82500a63ad7899 22-26
+extension/popup.js
+  s_648a10005cfa7d::t_98f48f07eb9ea5 1-2
+  s_648a10005cfa7d::t_457090ed38903f 80-108
+  s_648a10005cfa7d::t_a62e3393ab31aa 151-157
+  s_648a10005cfa7d::t_eb58d02d9c9067 174-177
+extension/dashboard.js
+  s_648a10005cfa7d::t_fee7f100a8ec97 1-230
+extension/popup.html
+  s_648a10005cfa7d::t_446a57f6996bd4 15-16
+  s_648a10005cfa7d::t_af00deaade1a89 24-28
+extension/options.html
+  s_648a10005cfa7d::t_eea219cd853d25 29-30
+extension/history.js
+  s_648a10005cfa7d::t_0510a46f23d7e7 1-235
+extension/manifest.json
+  s_648a10005cfa7d::t_7b6db880a3e7b9 4
+extension/dashboard.html
+  s_648a10005cfa7d::t_c24aeac3b027f4 1-90
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ddcf806a862a5900440020f23d98858061917a0",
+  "prompts": {},
+  "humans": {
+    "h_8e5d3e2ce230b9": {
+      "author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_648a10005cfa7d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "25db61a0-ae12-47a1-8161-9825a17595ba",
+        "model": "deepseek-v4-flash"
+      },
+      "human_author": "Claudio Silwa <claudiosilva.one@gmail.com>"
+    }
+  }
+}
