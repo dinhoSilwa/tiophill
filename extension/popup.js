@@ -1,3 +1,5 @@
+import { addEvent, getHistorySettings, kindLabel } from './history.js';
+
 const DEFAULTS = { apiKey: '', baseUrl: 'http://localhost:3000/v1' };
 const $ = (id) => document.getElementById(id);
 
@@ -75,6 +77,35 @@ function buildAssignments(fields, pessoa) {
   return out;
 }
 
+async function recordFill({ tab, fields, supported, assignments, filledRefs, filled }) {
+  const settings = await getHistorySettings();
+  let origin = '';
+  try { origin = new URL(tab.url).origin; } catch (_) { /* aba sem URL acessível */ }
+  const filledSet = new Set(filledRefs || []);
+  const byRef = new Map(supported.map((f) => [f.ref, f]));
+  const outFields = assignments
+    .filter((a) => filledSet.has(a.ref))
+    .slice(0, 100)
+    .map((a) => {
+      const f = byRef.get(a.ref) || {};
+      const item = { kind: f.kind || null, label: f.label || kindLabel(f.kind) };
+      if (settings.storeValues) item.value = a.value;
+      return item;
+    });
+  await addEvent({
+    id: 'fill_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8),
+    at: new Date().toISOString(),
+    origin,
+    url: tab.url || '',
+    title: tab.title || '',
+    scan: fields.length,
+    matched: supported.length,
+    filled: Number.isFinite(filled) ? filled : outFields.length,
+    storeValues: settings.storeValues,
+    fields: outFields,
+  });
+}
+
 async function runFill() {
   const statusEl = $('status');
   const btn = $('fill');
@@ -117,6 +148,13 @@ async function runFill() {
     }
 
     const res = await chrome.tabs.sendMessage(tab.id, { type: 'TIOPHILL_FILL', assignments });
+    try {
+      // Histórico é best-effort: nunca deve quebrar a mensagem de sucesso.
+      await recordFill({
+        tab, fields, supported, assignments,
+        filledRefs: res.filledRefs, filled: res.filled,
+      });
+    } catch (_) { /* ignore */ }
     statusEl.className = 'status ok';
     statusEl.textContent = 'Preenchidos ' + res.filled + ' de ' + assignments.length + ' campo(s).';
   } catch (err) {
@@ -132,5 +170,9 @@ document.addEventListener('DOMContentLoaded', () => {
   $('options').addEventListener('click', (e) => {
     e.preventDefault();
     chrome.runtime.openOptionsPage();
+  });
+  $('dashboard').addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') });
   });
 });

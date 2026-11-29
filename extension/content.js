@@ -22,6 +22,16 @@
     return '';
   }
 
+  function shortLabel(el) {
+    const raw = labelText(el)
+      || el.getAttribute('placeholder')
+      || el.getAttribute('aria-label')
+      || el.getAttribute('name')
+      || el.id
+      || '';
+    return String(raw).replace(/\s+/g, ' ').trim().slice(0, 40);
+  }
+
   function isVisible(el) {
     const style = window.getComputedStyle(el);
     if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
@@ -80,7 +90,7 @@
       const ref = String(counter++);
       el.setAttribute('data-tiophill-ref', ref);
       const type = (el.getAttribute('type') || el.tagName.toLowerCase()).toLowerCase();
-      fields.push({ ref, kind: classify(el), type });
+      fields.push({ ref, kind: classify(el), type, label: shortLabel(el) });
     });
     return fields;
   }
@@ -98,7 +108,7 @@
   }
 
   function fill(assignments) {
-    let filled = 0;
+    const filledRefs = [];
     for (const a of assignments) {
       const el = document.querySelector('[data-tiophill-ref="' + a.ref + '"]');
       if (!el) continue;
@@ -114,10 +124,10 @@
         } else {
           setValue(el, String(a.value));
         }
-        filled++;
+        filledRefs.push(a.ref);
       } catch (_) { /* ignore */ }
     }
-    return filled;
+    return { filled: filledRefs.length, filledRefs };
   }
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
@@ -127,7 +137,7 @@
       return true;
     }
     if (msg.type === 'TIOPHILL_FILL') {
-      sendResponse({ filled: fill(msg.assignments || []) });
+      sendResponse(fill(msg.assignments || []));
       return true;
     }
     return undefined;

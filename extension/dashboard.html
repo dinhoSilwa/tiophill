@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tiophill — Histórico</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="brand">
+        <img class="brand__mark" src="icons/icon32.png" width="38" height="38" alt="" />
+        <span class="brand__name">tiophill</span>
+        <span class="brand__tag">histórico</span>
+      </span>
+      <nav class="main-nav">
+        <a href="#" class="is-active" aria-current="page">Painel</a>
+        <a href="#" id="openOptions">Opções</a>
+        <button type="button" class="btn btn--ghost btn--sm" id="closeTab">Fechar aba</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container dash">
+    <section class="kpis" aria-label="Resumo">
+      <div class="kpi">
+        <span class="kpi__label">Formulários</span>
+        <strong class="kpi__value" id="kpiFills">0</strong>
+        <span class="kpi__hint">preenchidos no total</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Campos</span>
+        <strong class="kpi__value" id="kpiFields">0</strong>
+        <span class="kpi__hint">preenchidos</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Sites</span>
+        <strong class="kpi__value" id="kpiSites">0</strong>
+        <span class="kpi__hint">origens distintas</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Último</span>
+        <strong class="kpi__value kpi__value--sm" id="kpiLast">—</strong>
+        <span class="kpi__hint" id="kpiLastAt">sem registros</span>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-labelledby="chartTitle">
+      <h2 id="chartTitle" class="label">Preenchimentos · últimos 14 dias</h2>
+      <div class="chart" id="chart" role="img" aria-label="Preenchimentos por dia"></div>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros e ações">
+      <div class="field field--grow">
+        <label for="search">Buscar</label>
+        <input id="search" type="search" placeholder="site, título, campo ou valor..." autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="siteFilter">Site</label>
+        <select id="siteFilter"><option value="">Todos os sites</option></select>
+      </div>
+      <div class="toolbar__actions">
+        <button type="button" class="btn" id="export">Exportar JSON</button>
+        <button type="button" class="btn btn--danger" id="clear">Limpar histórico</button>
+      </div>
+      <div class="toolbar__prefs">
+        <label class="pref"><input type="checkbox" id="storeValues" checked /> Guardar valores</label>
+        <label class="pref">Retenção <input type="number" id="retention" min="50" max="2000" step="50" value="500" /> eventos</label>
+      </div>
+    </section>
+
+    <div id="empty" class="empty" hidden>
+      <h2>Nenhum preenchimento ainda</h2>
+      <p>Preencha um formulário com a extensão e ele aparece aqui automaticamente.</p>
+    </div>
+    <div id="noResults" class="empty" hidden>
+      <h2>Nada encontrado</h2>
+      <p>Ajuste a busca ou o filtro de site.</p>
+    </div>
+
+    <section id="history" class="history" aria-live="polite" aria-label="Histórico de preenchimentos"></section>
+  </main>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

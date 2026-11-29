@@ -12,7 +12,8 @@
     .status { font-size: 12px; min-height: 16px; margin: 10px 0 0; color: #444; }
     .status.ok { color: #15803d; }
     .status.err { color: #b91c1c; }
-    a { display: inline-block; margin-top: 12px; font-size: 12px; color: #2563eb; }
+    a { font-size: 12px; color: #2563eb; }
+    .links { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -20,7 +21,10 @@
   <p class="hint">Preenche o formulário desta página com dados sintéticos (CPF, nome, e-mail, endereço).</p>
   <button id="fill">Preencher formulário</button>
   <p id="status" class="status"></p>
-  <a href="#" id="options">Configurar API key</a>
-  <script src="popup.js"></script>
+  <nav class="links">
+    <a href="#" id="dashboard">Abrir painel</a>
+    <a href="#" id="options">Configurar API key</a>
+  </nav>
+  <script type="module" src="popup.js"></script>
 </body>
 </html>

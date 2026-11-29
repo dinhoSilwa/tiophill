@@ -19,4 +19,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     msg.textContent = 'Salvo.';
     setTimeout(() => { msg.textContent = ''; }, 1500);
   });
+
+  document.getElementById('openDashboard').addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.tabs.create({ url: chrome.runtime.getURL('dashboard.html') });
+  });
 });
